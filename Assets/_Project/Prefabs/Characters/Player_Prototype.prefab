@@ -74,8 +74,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Nexus.Characters.CharacterMotor
   moveSpeed: 5
+  sprintSpeed: 8
+  acceleration: 28
+  deceleration: 36
+  airAcceleration: 10
   rotationSpeed: 720
-  gravity: -20
+  jumpHeight: 1.5
+  coyoteTime: 0.12
+  jumpBufferTime: 0.15
+  gravityStrength: 20
+  maximumFallSpeed: 30
   groundedDownwardSpeed: 2
 --- !u!114 &4838575364200407350
 MonoBehaviour:
@@ -90,6 +98,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Nexus.Input.PlayerMovementController
   moveAction: {fileID: -7995637410193286304, guid: 152856b60866da34099c6635a79c56f1, type: 3}
+  jumpAction: {fileID: -975642533414601500, guid: 152856b60866da34099c6635a79c56f1, type: 3}
+  sprintAction: {fileID: -1642445790570893756, guid: 152856b60866da34099c6635a79c56f1, type: 3}
+  movementCamera: {fileID: 0}
 --- !u!1 &5887019307387686786
 GameObject:
   m_ObjectHideFlags: 0

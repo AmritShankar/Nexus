@@ -10,11 +10,18 @@ namespace Nexus.Input {
         [SerializeField]
         private InputActionReference moveAction;
 
+        [SerializeField]
+        private InputActionReference jumpAction;
+
+        [SerializeField]
+        private InputActionReference sprintAction;
+
         [Header("Camera")]
         [SerializeField]
         private Transform movementCamera;
 
         private CharacterMotor characterMotor;
+        private bool inputsEnabled;
 
         private void Awake() {
             characterMotor = GetComponent<CharacterMotor>();
@@ -28,9 +35,9 @@ namespace Nexus.Input {
         }
 
         private void OnEnable() {
-            if (moveAction == null || moveAction.action == null) {
+            if (!HasValidInputActions()) {
                 Debug.LogError(
-                    "Move action is not assigned.",
+                    "One or more movement input actions are missing.",
                     this);
 
                 enabled = false;
@@ -47,11 +54,21 @@ namespace Nexus.Input {
             }
 
             moveAction.action.Enable();
+            jumpAction.action.Enable();
+            sprintAction.action.Enable();
+
+            inputsEnabled = true;
         }
 
         private void OnDisable() {
-            if (moveAction != null && moveAction.action != null)
-                moveAction.action.Disable();
+            if (!inputsEnabled)
+                return;
+
+            moveAction.action.Disable();
+            jumpAction.action.Disable();
+            sprintAction.action.Disable();
+
+            inputsEnabled = false;
         }
 
         private void Update() {
@@ -61,8 +78,16 @@ namespace Nexus.Input {
             Vector3 moveDirection =
                 CalculateMoveDirection(moveInput);
 
+            bool jumpPressed =
+                jumpAction.action.WasPressedThisFrame();
+
+            bool sprintHeld =
+                sprintAction.action.IsPressed();
+
             characterMotor.Move(
                 moveDirection,
+                jumpPressed,
+                sprintHeld,
                 Time.deltaTime);
         }
 
@@ -78,6 +103,18 @@ namespace Nexus.Input {
                 input.y);
 
             return cameraYaw * localDirection;
+        }
+
+        private bool HasValidInputActions() {
+            return IsValidAction(moveAction) &&
+                   IsValidAction(jumpAction) &&
+                   IsValidAction(sprintAction);
+        }
+
+        private static bool IsValidAction(
+            InputActionReference actionReference) {
+            return actionReference != null &&
+                   actionReference.action != null;
         }
     }
 }

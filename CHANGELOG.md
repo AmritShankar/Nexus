@@ -28,6 +28,16 @@ All notable project changes will be documented here.
 
 
 
+* Configurable jumping and sprinting.
+* Coyote time and jump buffering.
+* Ground acceleration and deceleration.
+* Adjustable airborne movement control.
+* Maximum falling speed.
+* Ceiling collision handling.
+* Jumping and traversal test objects.
+
+
+
 ### Planned
 
 * Android project configuration.
@@ -36,6 +46,15 @@ All notable project changes will be documented here.
 * Initial character movement and camera systems.
 
 
+
 ### Changed
 
-- Standardized delta-time usage within CharacterMotor.
+* Standardized delta-time usage within CharacterMotor.
+
+
+
+* Extended CharacterMotor movement architecture.
+* Improved vertical displacement calculation.
+* Expanded player input handling.
+* Improved movement input lifecycle validation.
+

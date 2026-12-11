@@ -103,3 +103,45 @@ Third-person sandbox implementation.
 - Jumping and gravity refinement.
 - Grounding and airborne movement.
 - Sprinting and movement polish.
+
+## Milestone 01 — Advanced Character Movement
+
+### Implemented
+
+- Configurable character jumping.
+- Gravity and maximum fall speed.
+- Coyote time and jump buffering.
+- Ceiling collision handling.
+- Sprinting.
+- Ground acceleration and deceleration.
+- Adjustable airborne movement control.
+- Jumping and collision test environments.
+
+### Technical Decisions
+
+- Horizontal and vertical velocities managed separately.
+- Jump velocity calculated from desired jump height
+  and gravity strength.
+- Averaged vertical velocity used for displacement
+  integration.
+- CharacterController collision flags used for
+  vertical collision resolution.
+- Input press events distinguished from held input.
+- Movement responsibilities remain separated between
+  player input and character motor.
+
+### Current Limitations
+
+- Mobile touch controls are pending.
+- Advanced slope and stair handling require testing.
+- Moving platforms and respawning are not implemented.
+- Character movement animations are pending.
+- Movement values remain provisional.
+
+### Next Steps
+
+- Android virtual joystick and touch camera controls.
+- Mobile jump and sprint controls.
+- Traversal testing environment.
+- Android build and performance evaluation.
+
