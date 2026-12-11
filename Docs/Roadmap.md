@@ -17,7 +17,7 @@
 * \[x] Camera-relative movement
 * \[x] Gravity and jumping
 * \[x] Sprinting and movement refinement
-* \[ ] Mobile controls
+* \[x] Mobile controls
 * \[ ] Android testing
 
 ## Milestone 02 — Combat Laboratory
