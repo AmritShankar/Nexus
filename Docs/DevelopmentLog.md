@@ -28,3 +28,42 @@ Establish the foundation of Project 002.
 
 Third-person sandbox implementation.
 
+
+## Milestone 01 — Character Movement Foundation
+
+### Implemented
+
+- Prototype player character and prefab.
+- CharacterController-based movement.
+- Dedicated Input Actions asset.
+- Keyboard and gamepad movement bindings.
+- Separate player input and character motor components.
+- Smooth directional rotation.
+- Basic gravity and grounded movement.
+- Collision-aware movement.
+- Temporary movement testing environment.
+
+### Technical Decisions
+
+- CharacterController selected for responsive,
+  controlled character movement.
+- Input separated from movement execution.
+- Namespaces introduced for code organization.
+- Analog input magnitude preserved while preventing
+  excessive diagonal movement speed.
+- Placeholder visuals used for gameplay validation.
+
+### Current Limitations
+
+- Movement is world-relative.
+- Camera is temporarily stationary.
+- Jumping and sprinting are not implemented.
+- Mobile touch controls are pending.
+- Grounding and traversal require further testing.
+
+### Next Steps
+
+- Third-person Cinemachine camera.
+- Camera-relative character movement.
+- Advanced movement and traversal mechanics.
+

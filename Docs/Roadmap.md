@@ -1,39 +1,38 @@
-
 # Development Roadmap
 
 ## Milestone 00 — Project Foundation
 
-- [ ] Unity configuration
-- [ ] Project organization
-- [ ] Documentation
-- [ ] GitHub repository
-- [ ] Initial baseline commit
+* \[ ] Unity configuration
+* \[ ] Project organization
+* \[ ] Documentation
+* \[ ] GitHub repository
+* \[ ] Initial baseline commit
 
 ## Milestone 01 — Third-Person Sandbox
 
-- [ ] Test character
-- [ ] Input actions
-- [ ] Character movement
-- [ ] Gravity and jumping
-- [ ] Third-person camera
-- [ ] Mobile controls
-- [ ] Android testing
+* \[x] Test character
+* \[x] Input actions
+* \[x] Character movement
+* \[ ] Gravity and jumping
+* \[ ] Third-person camera
+* \[ ] Mobile controls
+* \[ ] Android testing
 
 ## Milestone 02 — Combat Laboratory
 
-- [ ] Basic attacks
-- [ ] Health and damage
-- [ ] Dodging and defense
-- [ ] Targeting
-- [ ] Enemy AI
-- [ ] Combat feedback
+* \[ ] Basic attacks
+* \[ ] Health and damage
+* \[ ] Dodging and defense
+* \[ ] Targeting
+* \[ ] Enemy AI
+* \[ ] Combat feedback
 
 ## Milestone 03 — Power Laboratory
 
-- [ ] Ability architecture
-- [ ] Initial abilities
-- [ ] Ability interactions
-- [ ] Visual and audio feedback
+* \[ ] Ability architecture
+* \[ ] Initial abilities
+* \[ ] Ability interactions
+* \[ ] Visual and audio feedback
 
 ## Milestone 04 — Vertical Slice
 
