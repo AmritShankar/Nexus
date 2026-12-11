@@ -67,3 +67,39 @@ Third-person sandbox implementation.
 - Camera-relative character movement.
 - Advanced movement and traversal mechanics.
 
+## Milestone 01 — Third-Person Camera
+
+### Implemented
+
+- Independent orbital third-person camera.
+- Cinemachine-based camera tracking.
+- Mouse-controlled camera rotation.
+- Configurable camera sensitivity and pitch limits.
+- Desktop cursor locking and release.
+- Camera obstruction handling.
+- Camera-relative character movement.
+- Improved consistency of movement time handling.
+
+### Technical Decisions
+
+- Cinemachine Orbital Follow selected for independent
+  exploration camera control.
+- World Space binding prevents character rotation
+  from influencing camera orbit.
+- Mouse delta used for desktop camera input.
+- Camera-relative movement uses horizontal camera
+  orientation while preserving analog input magnitude.
+- Player layer excluded from camera obstruction checks.
+
+### Current Limitations
+
+- Touch-based camera rotation is pending.
+- Camera sensitivity settings are not player-configurable.
+- Combat camera and targeting are not implemented.
+- Camera obstruction requires further traversal testing.
+
+### Next Steps
+
+- Jumping and gravity refinement.
+- Grounding and airborne movement.
+- Sprinting and movement polish.

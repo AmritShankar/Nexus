@@ -31,7 +31,7 @@ namespace Nexus.Characters {
             desiredDirection.y = 0f;
             desiredDirection = Vector3.ClampMagnitude(desiredDirection, 1f);
 
-            RotateTowards(desiredDirection);
+            RotateTowards(desiredDirection, deltaTime);
             ApplyGravity(deltaTime);
 
             Vector3 velocity = desiredDirection * moveSpeed;
@@ -46,16 +46,20 @@ namespace Nexus.Characters {
             }
         }
 
-        private void RotateTowards(Vector3 direction) {
+        private void RotateTowards(
+            Vector3 direction,
+            float deltaTime) 
+        {
             if (direction.sqrMagnitude < 0.0001f)
                 return;
 
-            Quaternion targetRotation = Quaternion.LookRotation(direction);
+            Quaternion targetRotation =
+                Quaternion.LookRotation(direction);
 
             transform.rotation = Quaternion.RotateTowards(
                 transform.rotation,
                 targetRotation,
-                rotationSpeed * Time.deltaTime);
+                rotationSpeed * deltaTime);
         }
 
         private void ApplyGravity(float deltaTime) {

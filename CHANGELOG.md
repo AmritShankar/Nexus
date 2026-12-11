@@ -20,6 +20,14 @@ All notable project changes will be documented here.
 
 
 
+* Independent third-person exploration camera.
+* Mouse-based orbital camera controls.
+* Desktop cursor management.
+* Camera obstruction handling.
+* Camera-relative character movement.
+
+
+
 ### Planned
 
 * Android project configuration.
@@ -27,3 +35,7 @@ All notable project changes will be documented here.
 * Project documentation.
 * Initial character movement and camera systems.
 
+
+### Changed
+
+- Standardized delta-time usage within CharacterMotor.

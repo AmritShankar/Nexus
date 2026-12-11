@@ -14,7 +14,8 @@
 * \[x] Input actions
 * \[x] Character movement
 * \[ ] Gravity and jumping
-* \[ ] Third-person camera
+* \[x] Third-person camera
+* \[x] Camera-relative movement
 * \[ ] Mobile controls
 * \[ ] Android testing
 
