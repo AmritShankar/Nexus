@@ -67,3 +67,27 @@ and sizes require ergonomic refinement.
 - Evaluate alternative sprint controls.
 - Design a combat-compatible control layout.
 - Test across different screen sizes.
+## NEX-003 — Steep slope traversal through jumping
+
+- Platform: Character movement (observed during traversal testing)
+- Severity: Low
+- Status: Deferred
+
+### Description
+
+The player can ascend a 55-degree slope by jumping,
+despite the CharacterController having a 45-degree
+slope limit.
+
+### Potential Improvements
+
+- Slope-aware grounding.
+- Steep-surface sliding.
+- Jump restrictions on unwalkable surfaces.
+- Character-specific traversal capabilities.
+
+### Decision
+
+Retain the current behavior during early prototyping.
+Reevaluate when implementing actual world progression,
+traversal abilities and restricted exploration areas.

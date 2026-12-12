@@ -67,6 +67,14 @@ All notable project changes will be documented here.
 
 
 
+* Reusable development performance monitor.
+* FPS and frame-time diagnostics.
+* Runtime rendering configuration display.
+* Android frame-rate comparison controls.
+* Dedicated diagnostics interface.
+
+
+
 ### Planned
 
 * Android project configuration.

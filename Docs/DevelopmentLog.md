@@ -275,3 +275,33 @@ Third-person sandbox implementation.
 - Test Android sustained performance.
 - Finalize Milestone 01 and version 0.0.2.
 
+## Milestone 01 — Performance Engineering
+
+### Implemented
+
+- Reusable development performance monitor.
+- Average FPS and frame-time measurements.
+- Worst-frame and slow-frame tracking.
+- Runtime rendering configuration display.
+- Android frame-rate target switching.
+- Independent diagnostics Canvas.
+- Automatic diagnostics disabling in release builds.
+
+### Technical Decisions
+
+- Performance sampled using unscaled frame time.
+- Diagnostic text refreshed at fixed intervals.
+- Diagnostics separated from gameplay UI.
+- Performance changes evaluated using measured data.
+- Steep slope jumping retained as a deferred issue.
+
+### Testing
+
+Performance baseline measurements in progress.
+
+### Next Steps
+
+- Evaluate Android and Windows performance results.
+- Investigate confirmed bottlenecks if necessary.
+- Finalize version 0.0.2.
+- Begin Combat Laboratory.
