@@ -18,8 +18,8 @@
 * \[x] Gravity and jumping
 * \[x] Sprinting and movement refinement
 * \[x] Mobile controls
-* \[ ] Traversal testing environment
-* \[ ] Development respawn support
+* \[x] Traversal testing environment
+* \[x] Development respawn support
 * \[ ] Performance monitoring
 * \[ ] Android performance profiling
 * \[ ] Final milestone validation

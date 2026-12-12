@@ -237,3 +237,41 @@ Third-person sandbox implementation.
 - Implement performance monitoring utility.
 - Conduct Android performance profiling.
 - Complete Milestone 01.
+
+## Milestone 01 — Traversal Laboratory
+
+### Implemented
+
+- Gentle and steep slope testing environments.
+- Staircases and oversized step obstacles.
+- Elevated platforms and jumping gaps.
+- Narrow passage collision tests.
+- Expanded camera obstruction testing environment.
+- Reusable character teleportation method.
+- Automatic development respawn system.
+- Cinemachine target warp notification.
+
+### Technical Decisions
+
+- Traversal geometry constructed using simple primitives.
+- CharacterController slope and step behavior evaluated.
+- Teleportation clears stored movement and jump state.
+- Respawn logic separated from character movement.
+- Scene-specific world boundary used for development.
+- Camera tracking state adjusted after teleportation.
+
+### Current Limitations
+
+- Advanced ground snapping is not implemented.
+- Moving platforms are not supported explicitly.
+- Teleportation destination validation is pending.
+- Respawning uses a single fixed development spawn point.
+- Traversal environment uses placeholder geometry.
+
+### Next Steps
+
+- Establish reusable performance monitoring.
+- Conduct CPU, rendering and memory profiling.
+- Test Android sustained performance.
+- Finalize Milestone 01 and version 0.0.2.
+

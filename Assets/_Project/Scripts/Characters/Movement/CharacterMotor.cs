@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 namespace Nexus.Characters {
@@ -63,6 +62,20 @@ namespace Nexus.Characters {
         private void Awake() {
             characterController =
                 GetComponent<CharacterController>();
+        }
+
+        public void Teleport(Vector3 position, Quaternion rotation) {
+            characterController.enabled = false;
+
+            transform.SetPositionAndRotation(position, rotation);
+
+            planarVelocity = Vector3.zero;
+            verticalVelocity = 0f;
+
+            coyoteTimeRemaining = 0f;
+            jumpBufferRemaining = 0f;
+
+            characterController.enabled = true;
         }
 
         public void Move(

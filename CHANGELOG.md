@@ -58,6 +58,15 @@ All notable project changes will be documented here.
 
 
 
+* Expanded traversal testing environment.
+* Slope and staircase testing obstacles.
+* Jumping gaps and narrow passage tests.
+* Reusable character teleportation method.
+* Automatic development respawn support.
+* Cinemachine warp handling during respawning.
+
+
+
 ### Planned
 
 * Android project configuration.
