@@ -1088,7 +1088,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.11764706}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2543,7 +2543,7 @@ GameObject:
   - component: {fileID: 1061947439}
   - component: {fileID: 1061947438}
   m_Layer: 0
-  m_Name: DevelopmentSystems
+  m_Name: Respawn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3520,7 +3520,7 @@ GameObject:
   - component: {fileID: 1403575556}
   - component: {fileID: 1403575555}
   m_Layer: 0
-  m_Name: JumpPlatform_Low
+  m_Name: Platform_Low
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4187,7 +4187,7 @@ GameObject:
   - component: {fileID: 1823786190}
   - component: {fileID: 1823786191}
   m_Layer: 0
-  m_Name: CM_Exploration
+  m_Name: CM_Explore
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4625,7 +4625,7 @@ GameObject:
   - component: {fileID: 2002647035}
   - component: {fileID: 2002647034}
   m_Layer: 0
-  m_Name: JumpPlatform_High
+  m_Name: Platform_High
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

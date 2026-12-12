@@ -351,3 +351,17 @@ Milestone 01 - Third-Person Sandbox: Complete.
 
 Milestone 02 - Combat Laboratory.
 
+## Milestone 02 — Combat Foundation
+
+- Created the dedicated Dev_Combat scene.
+- Implemented reusable health and damage systems.
+- Added damage and defeat events.
+- Introduced data-driven melee attacks.
+- Implemented attack timing and three-hit combos.
+- Added directional and multi-target hit detection.
+- Prevented duplicate damage from multiple colliders.
+- Added environmental obstruction checks.
+- Separated combat logic from player input.
+
+Combat animations, defense, targeting and enemy AI
+remain pending.

@@ -4,6 +4,16 @@ All notable project changes will be documented here.
 
 ## \[Unreleased]
 
+### Added
+
+* Reusable health and damage systems.
+* Training dummies and combat testing scene.
+* Data-driven melee attacks and combos.
+* Directional and multi-target hit detection.
+* Environmental attack obstruction checks.
+
+
+
 
 
 
