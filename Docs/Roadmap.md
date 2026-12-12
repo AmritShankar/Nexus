@@ -18,7 +18,11 @@
 * \[x] Gravity and jumping
 * \[x] Sprinting and movement refinement
 * \[x] Mobile controls
-* \[ ] Android testing
+* \[ ] Traversal testing environment
+* \[ ] Development respawn support
+* \[ ] Performance monitoring
+* \[ ] Android performance profiling
+* \[ ] Final milestone validation
 
 ## Milestone 02 — Combat Laboratory
 

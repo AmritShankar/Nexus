@@ -38,6 +38,26 @@ All notable project changes will be documented here.
 
 
 
+* Virtual movement joystick.
+* Touch-based third-person camera controls.
+* Mobile jump and sprint controls.
+* Responsive landscape control layout.
+* Screen safe-area support.
+* Automatic platform-specific control selection.
+* Editor mobile-control simulation.
+
+
+
+* Virtual analog movement joystick.
+* Touch-based third-person camera controls.
+* Mobile jump and sprint buttons.
+* Responsive landscape control layout.
+* Screen safe-area support.
+* Automatic desktop and mobile control selection.
+* Editor mobile-control simulation.
+
+
+
 ### Planned
 
 * Android project configuration.

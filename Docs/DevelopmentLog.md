@@ -188,3 +188,52 @@ Third-person sandbox implementation.
 - Conduct Android performance profiling.
 - Complete Milestone 01.
 
+## Milestone 01 — Mobile Input Support
+
+### Implemented
+
+- Virtual analog movement joystick.
+- Touch-based orbital camera rotation.
+- Mobile jump and sprint buttons.
+- Independent camera pointer tracking.
+- Responsive landscape control layout.
+- Screen safe-area support.
+- Automatic desktop and mobile control selection.
+- Editor mobile-control simulation.
+
+### Technical Decisions
+
+- Input System on-screen controls simulate gamepad input.
+- Existing character movement architecture reused.
+- Touch camera directly controls Cinemachine orbital axes.
+- Touch sensitivity normalized using screen height.
+- Desktop and mobile camera input kept separate.
+- Safe-area layout updated only when necessary.
+
+### Android Testing
+
+- Successfully built and installed the Android APK.
+- Game launches and operates correctly.
+- Mobile movement and camera controls function correctly.
+- Jumping and sprinting function correctly.
+- Button placement and sizes require future refinement.
+- Significant lag observed during the initial test.
+- Subsequent testing of the same build was smooth.
+- Root cause of the initial lag remains unconfirmed.
+
+### Current Limitations
+
+- Prototype mobile control artwork and layout.
+- Fixed-origin movement joystick.
+- Hold-to-sprint mobile interaction.
+- Android performance baseline not yet recorded.
+- Final combat control layout remains undecided.
+
+### Next Steps
+
+- Expand traversal testing environment.
+- Implement development respawn support.
+- Validate slope and stair traversal.
+- Implement performance monitoring utility.
+- Conduct Android performance profiling.
+- Complete Milestone 01.
