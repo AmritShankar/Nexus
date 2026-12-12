@@ -17,9 +17,10 @@ and professional production quality.
 
 ## Project Status
 
-- Version: 0.0.1
-- Status: Early development
-- Current milestone: Project Foundation
+- Version: 0.0.2
+- Development Stage: Early Gameplay Prototype
+- Completed Milestone: Third-Person Sandbox
+- Next Milestone: Combat Laboratory
 
 ## Technology
 
@@ -67,6 +68,31 @@ and professional production quality.
 - [Performance Log](Docs/PerformanceLog.md)
 - [Asset Credits](Docs/AssetCredits.md)
 - [Changelog](CHANGELOG.md)
+
+## Implemented Features
+
+- Responsive third-person character movement.
+- Independent orbital camera.
+- Camera-relative movement.
+- Jumping, sprinting and airborne control.
+- Coyote time and jump buffering.
+- Camera obstruction handling.
+- Keyboard and mobile touch controls.
+- Responsive landscape UI and safe-area support.
+- Traversal testing environment.
+- Development respawn system.
+- Performance diagnostics.
+
+## Performance Baseline
+
+The initial sandbox has been tested on Android
+and Windows development builds.
+
+Android testing achieved sustained 30 FPS and 60 FPS
+at native resolution on a Realme 9 Pro.
+
+Detailed measurements are available in
+[PerformanceLog](Docs/PerformanceLog.md).
 
 ## Developer
 

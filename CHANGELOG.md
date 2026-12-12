@@ -4,6 +4,12 @@ All notable project changes will be documented here.
 
 ## \[Unreleased]
 
+
+
+
+
+## \[0.0.2] - 2026-12-12
+
 ### Added
 
 * Initial Unity project.

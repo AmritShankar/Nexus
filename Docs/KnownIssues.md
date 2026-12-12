@@ -1,25 +1,35 @@
-
 # Known Issues
 
 No issues have been formally recorded yet.
 
 ## Issue Reporting Format
 
-- Issue ID:
-- Description:
-- Platform:
-- Reproduction steps:
-- Expected behavior:
-- Actual behavior:
-- Severity:
-- Status:
+* Issue ID:
+* Description:
+* Platform:
+* Reproduction steps:
+* Expected behavior:
+* Actual behavior:
+* Severity:
+* Status:
 
 ## NEX-001 — Intermittent Android performance degradation
 
-- Platform: Android
-- Severity: High when occurring
-- Reproducibility: Unconfirmed
-- Status: Monitoring
+* Platform: Android
+* Severity: High when occurring
+* Reproducibility: Unconfirmed
+* Status: Monitoring### Milestone 01 Performance Validation
+
+
+
+* Sustained 30 FPS and 60 FPS successfully achieved.
+* No persistent performance degradation observed.
+* Original lag issue could not be reproduced.
+* Root cause remains unconfirmed.
+
+
+
+* Status remains Monitoring.
 
 ### Description
 
@@ -36,24 +46,25 @@ could not be reproduced.
 
 ### Potential Causes
 
-- Thermal throttling.
-- Background application activity.
-- USB connection or charging conditions.
-- Device resource contention.
+* Thermal throttling.
+* Background application activity.
+* USB connection or charging conditions.
+* Device resource contention.
 
 The actual cause remains unconfirmed.
 
 ### Planned Investigation
 
-- Establish Android performance baseline.
-- Measure FPS and frame times.
-- Evaluate sustained gameplay performance.
-- Investigate further if the issue reappears.
+* Establish Android performance baseline.
+* Measure FPS and frame times.
+* Evaluate sustained gameplay performance.
+* Investigate further if the issue reappears.
+
 ## NEX-002 — Mobile control ergonomics
 
-- Platform: Android
-- Severity: Low
-- Status: Open
+* Platform: Android
+* Severity: Low
+* Status: Open
 
 ### Description
 
@@ -62,16 +73,17 @@ and sizes require ergonomic refinement.
 
 ### Planned Improvements
 
-- Refine button sizes and positions.
-- Evaluate dynamic joystick behavior.
-- Evaluate alternative sprint controls.
-- Design a combat-compatible control layout.
-- Test across different screen sizes.
+* Refine button sizes and positions.
+* Evaluate dynamic joystick behavior.
+* Evaluate alternative sprint controls.
+* Design a combat-compatible control layout.
+* Test across different screen sizes.
+
 ## NEX-003 — Steep slope traversal through jumping
 
-- Platform: Character movement (observed during traversal testing)
-- Severity: Low
-- Status: Deferred
+* Platform: Character movement (observed during traversal testing)
+* Severity: Low
+* Status: Deferred
 
 ### Description
 
@@ -81,13 +93,14 @@ slope limit.
 
 ### Potential Improvements
 
-- Slope-aware grounding.
-- Steep-surface sliding.
-- Jump restrictions on unwalkable surfaces.
-- Character-specific traversal capabilities.
+* Slope-aware grounding.
+* Steep-surface sliding.
+* Jump restrictions on unwalkable surfaces.
+* Character-specific traversal capabilities.
 
 ### Decision
 
 Retain the current behavior during early prototyping.
 Reevaluate when implementing actual world progression,
 traversal abilities and restricted exploration areas.
+

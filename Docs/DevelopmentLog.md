@@ -305,3 +305,49 @@ Performance baseline measurements in progress.
 - Investigate confirmed bottlenecks if necessary.
 - Finalize version 0.0.2.
 - Begin Combat Laboratory.
+
+## 2026-12-12 — Milestone 01 Completion
+
+### Implemented
+
+- Reusable development performance monitoring.
+- FPS and frame-time diagnostics.
+- Runtime rendering configuration reporting.
+- Android FPS target comparison.
+- Independent diagnostics interface.
+- Development-only diagnostic visibility.
+
+### Validation
+
+- Third-person character movement validated.
+- Orbital camera and obstruction handling validated.
+- Jumping, sprinting and traversal tested.
+- Android touch controls tested successfully.
+- Development respawning implemented.
+- Android and Windows development builds tested.
+- Initial performance baseline established.
+
+### Performance Results
+
+- Android: Stable 30 FPS and 60 FPS.
+- Windows: Typical 70-80 FPS.
+- Sampled GC allocation: 0 B on both platforms.
+- Android APK: 51 MB.
+- Windows development build: 164 MB.
+
+### Decisions
+
+- Retain current rendering settings.
+- Continue monitoring intermittent Android lag.
+- Defer final mobile control layout until combat development.
+- Defer steep-slope traversal restrictions.
+- Use measured performance data to guide future optimization.
+
+### Milestone Status
+
+Milestone 01 - Third-Person Sandbox: Complete.
+
+### Next Milestone
+
+Milestone 02 - Combat Laboratory.
+
