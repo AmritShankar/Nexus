@@ -365,3 +365,18 @@ Milestone 02 - Combat Laboratory.
 
 Combat animations, defense, targeting and enemy AI
 remain pending.
+## Milestone 02 — Defense and Enemy AI
+
+- Implemented directional dodging and temporary damage immunity.
+- Added directional blocking and chip damage.
+- Introduced attack and defense action restrictions.
+- Added independent movement and facing control.
+- Implemented standalone attack selection.
+- Introduced autonomous enemy detection and pursuit.
+- Added Aggressive, Guarded and Skirmisher personalities.
+- Implemented enemy reaction delays and recovery behavior.
+- Added temporary visual combat cues.
+- Created a reusable enemy prefab.
+
+Advanced navigation, faction relationships and coordinated
+group combat remain pending.

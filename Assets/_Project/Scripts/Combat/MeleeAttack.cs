@@ -31,13 +31,26 @@ namespace Nexus.Combat {
 
         private bool hitApplied;
         private bool nextAttackQueued;
+        private Health health;
+        private CombatDefense defense;
 
         public bool IsAttacking => activeAttack != null;
-
         public AttackData CurrentAttack => activeAttack;
+        public bool IsWindingUp => IsAttacking && !hitApplied;
+        private bool CanStartAttack =>
+        (health == null || health.IsAlive) &&
+        (defense == null ||
+         !defense.isActiveAndEnabled ||
+         defense.CanAttack);
+
+        private void Awake() {
+            health = GetComponent<Health>();
+            defense = GetComponent<CombatDefense>();
+        }
 
         public void RequestAttack() {
             if (!isActiveAndEnabled ||
+                !CanStartAttack ||
                 combo == null ||
                 combo.Length == 0) {
                 return;
@@ -48,13 +61,18 @@ namespace Nexus.Combat {
                 return;
             }
 
-            if (comboIndex + 1 < combo.Length)
+            if (comboIndex >= 0 && 
+                comboIndex + 1 < combo.Length) 
+            {
                 nextAttackQueued = true;
+            }
         }
 
         private void BeginAttack(int index) {
-            AttackData attack = combo[index];
+            BeginAttack(combo[index], index);
+        }
 
+        private void BeginAttack(AttackData attack, int index) {
             if (attack == null) {
                 CancelAttack();
                 return;
@@ -73,6 +91,11 @@ namespace Nexus.Combat {
             if (!IsAttacking)
                 return;
 
+            if (health != null && !health.IsAlive) {
+                CancelAttack();
+                return;
+            }
+
             AttackData attack = activeAttack;
 
             float elapsedTime =
@@ -90,9 +113,13 @@ namespace Nexus.Combat {
 
             if (elapsedTime >= attack.Duration) {
                 if (nextAttackQueued &&
-                    comboIndex + 1 < combo.Length) {
+                    comboIndex >= 0 &&
+                    comboIndex + 1 < combo.Length &&
+                    CanStartAttack)
+                {
                     BeginAttack(comboIndex + 1);
-                } else {
+                } 
+                else {
                     CancelAttack();
                 }
             }
@@ -208,6 +235,19 @@ namespace Nexus.Combat {
             comboIndex = 0;
             hitApplied = false;
             nextAttackQueued = false;
+        }
+
+        public bool TryStartAttack(AttackData attack) {
+            if (!isActiveAndEnabled ||
+                !CanStartAttack ||
+                IsAttacking ||
+                attack == null) {
+                return false;
+            }
+
+            BeginAttack(attack, -1);
+
+            return true;
         }
 
         private void OnDisable() {

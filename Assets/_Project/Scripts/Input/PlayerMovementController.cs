@@ -1,12 +1,14 @@
 
 using Nexus.Characters;
+using Nexus.Combat;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace Nexus.Input {
+    [DefaultExecutionOrder(-10)]
     [RequireComponent(typeof(CharacterMotor))]
     public sealed class PlayerMovementController : MonoBehaviour {
-        [Header("Input")]
+        [Header("Movement Input")]
         [SerializeField]
         private InputActionReference moveAction;
 
@@ -16,15 +18,28 @@ namespace Nexus.Input {
         [SerializeField]
         private InputActionReference sprintAction;
 
+        [Header("Defense Input")]
+        [SerializeField]
+        private InputActionReference dodgeAction;
+
+        [SerializeField]
+        private InputActionReference blockAction;
+
         [Header("Camera")]
         [SerializeField]
         private Transform movementCamera;
 
         private CharacterMotor characterMotor;
+        private CombatDefense defense;
+
         private bool inputsEnabled;
 
         private void Awake() {
-            characterMotor = GetComponent<CharacterMotor>();
+            characterMotor =
+                GetComponent<CharacterMotor>();
+
+            defense =
+                GetComponent<CombatDefense>();
 
             if (movementCamera == null) {
                 Camera mainCamera = Camera.main;
@@ -37,7 +52,8 @@ namespace Nexus.Input {
         private void OnEnable() {
             if (!HasValidInputActions()) {
                 Debug.LogError(
-                    "One or more movement input actions are missing.",
+                    "One or more movement or defense " +
+                    "input actions are missing.",
                     this);
 
                 enabled = false;
@@ -46,7 +62,7 @@ namespace Nexus.Input {
 
             if (movementCamera == null) {
                 Debug.LogError(
-                    "Movement camera is not assigned or available.",
+                    "Movement camera is not available.",
                     this);
 
                 enabled = false;
@@ -56,6 +72,11 @@ namespace Nexus.Input {
             moveAction.action.Enable();
             jumpAction.action.Enable();
             sprintAction.action.Enable();
+
+            if (defense != null) {
+                dodgeAction.action.Enable();
+                blockAction.action.Enable();
+            }
 
             inputsEnabled = true;
         }
@@ -67,6 +88,13 @@ namespace Nexus.Input {
             moveAction.action.Disable();
             jumpAction.action.Disable();
             sprintAction.action.Disable();
+
+            if (defense != null) {
+                dodgeAction.action.Disable();
+                blockAction.action.Disable();
+
+                defense.SetBlockRequested(false);
+            }
 
             inputsEnabled = false;
         }
@@ -84,6 +112,38 @@ namespace Nexus.Input {
             bool sprintHeld =
                 sprintAction.action.IsPressed();
 
+            if (defense != null &&
+                defense.isActiveAndEnabled) {
+                if (!defense.IsAlive) {
+                    characterMotor.Move(
+                        Vector3.zero,
+                        false,
+                        false,
+                        Time.deltaTime);
+
+                    return;
+                }
+
+                defense.SetBlockRequested(
+                    blockAction.action.IsPressed());
+
+                if (dodgeAction.action.WasPressedThisFrame())
+                    defense.TryDodge(moveDirection);
+
+                if (defense.IsBlocking) {
+                    moveDirection *=
+                        defense.BlockMoveMultiplier;
+
+                    jumpPressed = false;
+                    sprintHeld = false;
+                }
+
+                if (defense.IsDodging) {
+                    jumpPressed = false;
+                    sprintHeld = false;
+                }
+            }
+
             characterMotor.Move(
                 moveDirection,
                 jumpPressed,
@@ -97,18 +157,24 @@ namespace Nexus.Input {
                 movementCamera.eulerAngles.y,
                 0f);
 
-            Vector3 localDirection = new Vector3(
-                input.x,
-                0f,
-                input.y);
+            Vector3 localDirection =
+                new Vector3(input.x, 0f, input.y);
 
             return cameraYaw * localDirection;
         }
 
         private bool HasValidInputActions() {
-            return IsValidAction(moveAction) &&
-                   IsValidAction(jumpAction) &&
-                   IsValidAction(sprintAction);
+            bool movementValid =
+                IsValidAction(moveAction) &&
+                IsValidAction(jumpAction) &&
+                IsValidAction(sprintAction);
+
+            bool defenseValid =
+                defense == null ||
+                (IsValidAction(dodgeAction) &&
+                 IsValidAction(blockAction));
+
+            return movementValid && defenseValid;
         }
 
         private static bool IsValidAction(

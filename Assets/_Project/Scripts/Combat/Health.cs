@@ -6,6 +6,7 @@ namespace Nexus.Combat {
     public sealed class Health : MonoBehaviour {
         [SerializeField, Min(1)]
         private int maxHealth = 100;
+        private CombatDefense defense;
 
         public int MaxHealth => maxHealth;
         public int CurrentHealth { get; private set; }
@@ -22,14 +23,27 @@ namespace Nexus.Combat {
         private void Awake() {
             maxHealth = Mathf.Max(1, maxHealth);
             CurrentHealth = maxHealth;
+
+            defense = GetComponent<CombatDefense>();
         }
+
 
         public bool TryTakeDamage(DamageInfo damage) {
             if (!IsAlive || damage.Amount <= 0)
                 return false;
 
+            int resolvedDamage = damage.Amount;
+
+            if (defense != null &&
+                defense.isActiveAndEnabled) {
+                resolvedDamage = defense.ResolveDamage(damage);
+            }
+
+            if (resolvedDamage <= 0)
+                return false;
+
             int appliedDamage =
-                Mathf.Min(damage.Amount, CurrentHealth);
+                Mathf.Min(resolvedDamage, CurrentHealth);
 
             CurrentHealth -= appliedDamage;
 
@@ -43,6 +57,7 @@ namespace Nexus.Combat {
 
             return true;
         }
+
 
         public void RestoreFullHealth() {
             if (CurrentHealth == maxHealth)

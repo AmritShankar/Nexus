@@ -49,11 +49,14 @@ namespace Nexus.Characters {
 
         private float coyoteTimeRemaining;
         private float jumpBufferRemaining;
+        private float dodgeTimeRemaining;
 
         public bool IsGrounded =>
             characterController != null &&
             characterController.isGrounded &&
             verticalVelocity <= 0f;
+
+        public bool IsDodging => dodgeTimeRemaining > 0f;
 
         public float VerticalVelocity => verticalVelocity;
 
@@ -74,6 +77,7 @@ namespace Nexus.Characters {
 
             coyoteTimeRemaining = 0f;
             jumpBufferRemaining = 0f;
+            dodgeTimeRemaining = 0f;
 
             characterController.enabled = true;
         }
@@ -82,9 +86,16 @@ namespace Nexus.Characters {
             Vector3 desiredDirection,
             bool jumpPressed,
             bool sprintHeld,
-            float deltaTime) {
+            float deltaTime,
+            bool rotateToMovement = true) 
+        {
             if (deltaTime <= 0f)
                 return;
+
+            if (IsDodging) {
+                MoveDodge(deltaTime);
+                return;
+            }
 
             bool grounded = IsGrounded;
 
@@ -103,7 +114,8 @@ namespace Nexus.Characters {
                 grounded,
                 deltaTime);
 
-            RotateTowards(desiredDirection, deltaTime);
+            if (rotateToMovement)
+                RotateTowards(desiredDirection, deltaTime);
 
             bool jumped = TryJump(grounded, jumpPressed);
 
@@ -229,6 +241,75 @@ namespace Nexus.Characters {
                 verticalVelocity <= 0f) {
                 verticalVelocity = -groundedDownwardSpeed;
             }
+        }
+
+        public bool TryStartDodge(
+            Vector3 direction,
+            float speed,
+            float duration) {
+            if (IsDodging || !IsGrounded ||
+                speed <= 0f || duration <= 0f) {
+                return false;
+            }
+
+            direction.y = 0f;
+
+            if (direction.sqrMagnitude < 0.0001f)
+                return false;
+
+            planarVelocity = direction.normalized * speed;
+
+            dodgeTimeRemaining = duration;
+
+            coyoteTimeRemaining = 0f;
+            jumpBufferRemaining = 0f;
+
+            return true;
+        }
+
+        private void MoveDodge(float deltaTime) {
+            float dodgeStep = Mathf.Min(
+                deltaTime,
+                dodgeTimeRemaining);
+
+            Vector3 displacement =
+                planarVelocity * dodgeStep;
+
+            displacement.y = CalculateVerticalDisplacement(
+                IsGrounded,
+                deltaTime);
+
+            CollisionFlags collisions =
+                characterController.Move(displacement);
+
+            ResolveVerticalCollisions(collisions);
+
+            dodgeTimeRemaining = Mathf.Max(
+                0f,
+                dodgeTimeRemaining - deltaTime);
+
+            if (!IsDodging)
+                planarVelocity = Vector3.zero;
+        }
+
+        public void CancelDodge() {
+            if (!IsDodging)
+                return;
+
+            dodgeTimeRemaining = 0f;
+            planarVelocity = Vector3.zero;
+        }
+
+        public void FaceDirection(
+            Vector3 direction,
+            float deltaTime)
+        {
+            if (IsDodging || deltaTime <= 0f)
+                return;
+
+            direction.y = 0f;
+
+            RotateTowards(direction, deltaTime);
         }
     }
 }

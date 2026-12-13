@@ -14,6 +14,15 @@ All notable project changes will be documented here.
 
 
 
+* Directional dodging and blocking.
+* Defensive damage processing.
+* Independent combat facing.
+* Autonomous enemy combat AI.
+* Three enemy combat personalities.
+* Visual attack and guard cues.
+
+
+
 
 
 
