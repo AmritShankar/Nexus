@@ -16,4 +16,6 @@ MonoBehaviour:
   range: 2.4
   angle: 100
   windUp: 0.65
+  knockbackSpeed: 6
+  hitstopDuration: 0.065
   recovery: 0.5

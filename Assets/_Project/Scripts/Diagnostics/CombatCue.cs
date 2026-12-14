@@ -1,4 +1,3 @@
-
 using Nexus.Combat;
 using UnityEngine;
 
@@ -14,15 +13,25 @@ namespace Nexus.Diagnostics {
         [SerializeField]
         private Material guardMaterial;
 
+        [SerializeField]
+        private Material hitMaterial;
+
+        [SerializeField, Min(0f)]
+        private float hitFlashDuration = 0.12f;
+
         private MeleeAttack melee;
         private CombatDefense defense;
+        private Health health;
 
         private Material normalMaterial;
         private Material currentMaterial;
 
+        private float flashUntil;
+
         private void Awake() {
             melee = GetComponent<MeleeAttack>();
             defense = GetComponent<CombatDefense>();
+            health = GetComponent<Health>();
 
             if (visual == null) {
                 Debug.LogError(
@@ -37,7 +46,27 @@ namespace Nexus.Diagnostics {
             currentMaterial = normalMaterial;
         }
 
+        private void OnEnable() {
+            if (health != null)
+                health.Damaged += OnDamaged;
+        }
+
+        private void OnDamaged(DamageResult result) {
+            if (result.WasReduced &&
+                guardMaterial != null) {
+                SetMaterial(guardMaterial);
+            } else {
+                SetMaterial(hitMaterial);
+            }
+
+            flashUntil =
+                Time.unscaledTime + hitFlashDuration;
+        }
+
         private void LateUpdate() {
+            if (Time.unscaledTime < flashUntil)
+                return;
+
             Material desiredMaterial = normalMaterial;
 
             if (melee.IsWindingUp &&
@@ -49,19 +78,27 @@ namespace Nexus.Diagnostics {
                 desiredMaterial = guardMaterial;
             }
 
-            if (desiredMaterial == currentMaterial)
-                return;
+            SetMaterial(desiredMaterial);
+        }
 
-            visual.sharedMaterial = desiredMaterial;
-            currentMaterial = desiredMaterial;
+        private void SetMaterial(Material material) {
+            if (visual == null ||
+                material == null ||
+                material == currentMaterial) {
+                return;
+            }
+
+            visual.sharedMaterial = material;
+            currentMaterial = material;
         }
 
         private void OnDisable() {
-            if (visual != null &&
-                normalMaterial != null) {
-                visual.sharedMaterial = normalMaterial;
-                currentMaterial = normalMaterial;
-            }
+            if (health != null)
+                health.Damaged -= OnDamaged;
+
+            flashUntil = 0f;
+
+            SetMaterial(normalMaterial);
         }
     }
 }

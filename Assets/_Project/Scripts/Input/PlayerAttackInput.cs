@@ -1,4 +1,3 @@
-
 using Nexus.Combat;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -10,10 +9,12 @@ namespace Nexus.Input {
         private InputActionReference attackAction;
 
         private MeleeAttack meleeAttack;
+        private PlayerTargeting targeting;
         private InputAction inputAction;
 
         private void Awake() {
             meleeAttack = GetComponent<MeleeAttack>();
+            targeting = GetComponent<PlayerTargeting>();
         }
 
         private void OnEnable() {
@@ -39,8 +40,17 @@ namespace Nexus.Input {
         }
 
         private void Update() {
-            if (inputAction.WasPressedThisFrame())
-                meleeAttack.RequestAttack();
+            if (!inputAction.WasPressedThisFrame())
+                return;
+
+            if (meleeAttack.CanBeginCombo &&
+                targeting != null &&
+                targeting.isActiveAndEnabled) {
+                targeting.AssistAttack(
+                    meleeAttack.FirstAttack);
+            }
+
+            meleeAttack.RequestAttack();
         }
     }
 }

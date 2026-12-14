@@ -42,10 +42,18 @@ namespace Nexus.Characters {
         [SerializeField, Min(0.1f)]
         private float groundedDownwardSpeed = 2f;
 
+        [Header("Knockback")]
+        [SerializeField, Min(0.1f)]
+        private float knockbackDeceleration = 24f;
+
+        [SerializeField, Min(0.1f)]
+        private float maxKnockbackSpeed = 12f;
+
         private CharacterController characterController;
 
         private Vector3 planarVelocity;
         private float verticalVelocity;
+        private Vector3 knockbackVelocity;
 
         private float coyoteTimeRemaining;
         private float jumpBufferRemaining;
@@ -78,6 +86,7 @@ namespace Nexus.Characters {
             coyoteTimeRemaining = 0f;
             jumpBufferRemaining = 0f;
             dodgeTimeRemaining = 0f;
+            knockbackVelocity = Vector3.zero;
 
             characterController.enabled = true;
         }
@@ -124,7 +133,9 @@ namespace Nexus.Characters {
                     grounded && !jumped,
                     deltaTime);
 
-            Vector3 displacement = planarVelocity * deltaTime;
+            Vector3 displacement = 
+                planarVelocity * deltaTime + CalculateKnockbackDisplacement(deltaTime);
+
             displacement.y = verticalDisplacement;
 
             CollisionFlags collisions =
@@ -273,7 +284,8 @@ namespace Nexus.Characters {
                 dodgeTimeRemaining);
 
             Vector3 displacement =
-                planarVelocity * dodgeStep;
+                    planarVelocity * dodgeStep +
+                    CalculateKnockbackDisplacement(deltaTime);
 
             displacement.y = CalculateVerticalDisplacement(
                 IsGrounded,
@@ -310,6 +322,71 @@ namespace Nexus.Characters {
             direction.y = 0f;
 
             RotateTowards(direction, deltaTime);
+        }
+
+        public void SnapFacing(Vector3 direction) {
+            if (IsDodging)
+                return;
+
+            direction.y = 0f;
+
+            if (direction.sqrMagnitude < 0.0001f)
+                return;
+
+            transform.rotation =
+                Quaternion.LookRotation(direction);
+        }
+
+        public void AddKnockback(
+        Vector3 direction,
+        float speed) {
+            direction.y = 0f;
+
+            if (speed <= 0f ||
+                direction.sqrMagnitude < 0.0001f) {
+                return;
+            }
+
+            knockbackVelocity +=
+                direction.normalized * speed;
+
+            knockbackVelocity = Vector3.ClampMagnitude(
+                knockbackVelocity,
+                maxKnockbackSpeed);
+        }
+
+        private Vector3 CalculateKnockbackDisplacement(
+            float deltaTime) {
+            float speed = knockbackVelocity.magnitude;
+
+            if (speed <= 0.0001f) {
+                knockbackVelocity = Vector3.zero;
+                return Vector3.zero;
+            }
+
+            float deceleration = Mathf.Max(
+                0.1f,
+                knockbackDeceleration);
+
+            float movementTime = Mathf.Min(
+                deltaTime,
+                speed / deceleration);
+
+            Vector3 direction = knockbackVelocity / speed;
+
+            float distance =
+                speed * movementTime -
+                0.5f * deceleration *
+                movementTime * movementTime;
+
+            float remainingSpeed = Mathf.Max(
+                0f,
+                speed - deceleration * movementTime);
+
+            knockbackVelocity =
+                direction * remainingSpeed;
+
+            return direction * distance;
         }
     }
 }

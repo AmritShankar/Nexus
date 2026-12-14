@@ -104,3 +104,32 @@ Retain the current behavior during early prototyping.
 Reevaluate when implementing actual world progression,
 traversal abilities and restricted exploration areas.
 
+## NEX-004 — Characters walking on air
+
+- Platform: All
+- Severity: High
+- Status: Fixed
+- Discovered: 2026-12-14
+- Resolved: 2026-12-14
+
+### Description
+
+The player and enemies could walk beyond terrain
+boundaries without falling.
+
+### Root Cause
+
+The vertical displacement assignment in CharacterMotor.Move()
+was accidentally removed during knockback integration.
+
+### Resolution
+
+Restored the following statement before calling
+CharacterController.Move():
+
+displacement.y = verticalDisplacement;
+
+### Verification
+
+- Normal jumping and gravity restored.
+- Characters fall when leaving terrain boundaries.

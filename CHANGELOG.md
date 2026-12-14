@@ -23,6 +23,14 @@ All notable project changes will be documented here.
 
 
 
+* Combat targeting, lock-on and target switching.
+* Target-relative movement and aim assistance.
+* Configurable hitstop and knockback.
+* Combat health indicators.
+* Impact particles, sound effects and camera feedback.
+
+
+
 
 
 

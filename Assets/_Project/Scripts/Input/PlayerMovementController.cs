@@ -31,6 +31,7 @@ namespace Nexus.Input {
 
         private CharacterMotor characterMotor;
         private CombatDefense defense;
+        private PlayerTargeting targeting;
 
         private bool inputsEnabled;
 
@@ -40,6 +41,9 @@ namespace Nexus.Input {
 
             defense =
                 GetComponent<CombatDefense>();
+
+            targeting = 
+                GetComponent<PlayerTargeting>();
 
             if (movementCamera == null) {
                 Camera mainCamera = Camera.main;
@@ -100,11 +104,19 @@ namespace Nexus.Input {
         }
 
         private void Update() {
-            Vector2 moveInput =
-                moveAction.action.ReadValue<Vector2>();
+            Vector2 moveInput = moveAction.action.ReadValue<Vector2>();
 
-            Vector3 moveDirection =
-                CalculateMoveDirection(moveInput);
+            Vector3 lockDirection = Vector3.zero;
+
+            bool hasLock =
+                targeting != null &&
+                targeting.isActiveAndEnabled &&
+                targeting.TryGetDirection(out lockDirection);
+
+            Vector3 moveDirection = hasLock
+                ? Quaternion.LookRotation(lockDirection) *
+                  new Vector3(moveInput.x, 0f, moveInput.y)
+                : CalculateMoveDirection(moveInput);
 
             bool jumpPressed =
                 jumpAction.action.WasPressedThisFrame();
@@ -144,11 +156,18 @@ namespace Nexus.Input {
                 }
             }
 
+            if (hasLock) {
+                characterMotor.FaceDirection(
+                    lockDirection,
+                    Time.deltaTime);
+            }
+
             characterMotor.Move(
                 moveDirection,
                 jumpPressed,
                 sprintHeld,
-                Time.deltaTime);
+                Time.deltaTime,
+                !hasLock);
         }
 
         private Vector3 CalculateMoveDirection(Vector2 input) {

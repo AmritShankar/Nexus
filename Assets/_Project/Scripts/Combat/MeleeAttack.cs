@@ -1,4 +1,5 @@
 
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -34,9 +35,19 @@ namespace Nexus.Combat {
         private Health health;
         private CombatDefense defense;
 
+        public event Action<AttackData> HitConfirmed;
         public bool IsAttacking => activeAttack != null;
         public AttackData CurrentAttack => activeAttack;
         public bool IsWindingUp => IsAttacking && !hitApplied;
+        public AttackData FirstAttack =>
+            combo != null && combo.Length > 0
+            ? combo[0]
+            : null;
+        public bool CanBeginCombo =>
+            isActiveAndEnabled &&
+            CanStartAttack &&
+            !IsAttacking &&
+            FirstAttack != null;
         private bool CanStartAttack =>
         (health == null || health.IsAlive) &&
         (defense == null ||
@@ -127,6 +138,7 @@ namespace Nexus.Combat {
 
         private void ResolveHit(AttackData attack) {
             hitTargets.Clear();
+            bool landedHit = false;
 
             Vector3 origin =
                 transform.position +
@@ -182,11 +194,19 @@ namespace Nexus.Combat {
 
                 hitTargets.Add(target);
 
-                target.TryTakeDamage(
+                bool accepted = target.TryTakeDamage(
                     new DamageInfo(
                         attack.Damage,
-                        gameObject));
+                        gameObject,
+                        attack.KnockbackSpeed,
+                        attack.HitstopDuration));
+
+                if (accepted)
+                    landedHit = true;
             }
+
+            if (landedHit)
+                HitConfirmed?.Invoke(attack);
         }
 
         private bool IsWithinAngle(

@@ -35,13 +35,15 @@ namespace Nexus.Diagnostics {
                 this);
         }
 
-        private void OnDamaged(
-        DamageInfo damage,
-        int appliedDamage) 
-        {
+        private void OnDamaged(DamageResult result) {
+            string hitType = result.WasReduced
+                ? "Reduced"
+                : "Normal";
+
             Debug.Log(
                 $"{gameObject.name} | " +
-                $"-{appliedDamage} HP | " +
+                $"{hitType} hit | " +
+                $"-{result.AppliedDamage} HP | " +
                 $"{health.CurrentHealth}/{health.MaxHealth}",
                 this);
         }

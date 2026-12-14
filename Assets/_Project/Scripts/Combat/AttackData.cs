@@ -20,6 +20,13 @@ namespace Nexus.Combat {
         [SerializeField, Min(0f)]
         private float windUp = 0.12f;
 
+        [Header("Impact")]
+        [SerializeField, Min(0f)]
+        private float knockbackSpeed = 3f;
+
+        [SerializeField, Range(0f, 0.15f)]
+        private float hitstopDuration = 0.04f;
+
         [SerializeField, Min(0.01f)]
         private float recovery = 0.28f;
 
@@ -30,5 +37,7 @@ namespace Nexus.Combat {
         public float WindUp => windUp;
         public float Recovery => recovery;
         public float Duration => windUp + recovery;
+        public float KnockbackSpeed => knockbackSpeed;
+        public float HitstopDuration => hitstopDuration;
     }
 }

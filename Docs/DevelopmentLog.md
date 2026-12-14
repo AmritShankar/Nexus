@@ -380,3 +380,17 @@ remain pending.
 
 Advanced navigation, faction relationships and coordinated
 group combat remain pending.
+## Milestone 02 — Targeting and Combat Feedback
+
+- Added optional target lock-on and target switching.
+- Implemented target-relative combat movement.
+- Added limited free-combat aim assistance.
+- Created the Player_Combat prefab variant.
+- Introduced configurable knockback and hitstop.
+- Added damage outcome information and hit reactions.
+- Implemented player and enemy health indicators.
+- Added impact particles, audio and camera impulses.
+- Fixed missing vertical displacement in CharacterMotor.
+
+Character animations and final combat presentation
+remain pending.

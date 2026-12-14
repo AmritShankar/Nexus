@@ -5,9 +5,18 @@ namespace Nexus.Combat {
         public int Amount { get; }
         public GameObject Source { get; }
 
-        public DamageInfo(int amount, GameObject source = null) {
+        public float KnockbackSpeed { get; }
+        public float HitstopDuration { get; }
+
+        public DamageInfo(
+            int amount,
+            GameObject source = null,
+            float knockbackSpeed = 0f,
+            float hitstopDuration = 0f) {
             Amount = amount;
             Source = source;
+            KnockbackSpeed = knockbackSpeed;
+            HitstopDuration = hitstopDuration;
         }
     }
 }

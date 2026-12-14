@@ -17,3 +17,12 @@ before integration and distribution.
 - Review source redistribution restrictions.
 - Avoid unauthorized copyrighted material.
 
+### Prototype Combat Audio
+
+- LightHit.wav
+- HeavyHit.wav
+- Block.wav
+
+Source: Original procedural audio generated with ChatGPT
+for the NEXUS prototype.
+No third-party audio samples used.

@@ -17,7 +17,7 @@ namespace Nexus.Combat {
             (float)CurrentHealth / maxHealth;
 
         public event Action<int, int> Changed;
-        public event Action<DamageInfo, int> Damaged;
+        public event Action<DamageResult> Damaged;
         public event Action Defeated;
 
         private void Awake() {
@@ -49,7 +49,11 @@ namespace Nexus.Combat {
 
             bool defeated = !IsAlive;
 
-            Damaged?.Invoke(damage, appliedDamage);
+            Damaged?.Invoke(
+                new DamageResult(
+                    damage,
+                    resolvedDamage,
+                    appliedDamage));
             Changed?.Invoke(CurrentHealth, maxHealth);
 
             if (defeated)
