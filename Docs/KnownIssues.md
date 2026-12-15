@@ -60,6 +60,8 @@ The actual cause remains unconfirmed.
 * Evaluate sustained gameplay performance.
 * Investigate further if the issue reappears.
 
+
+
 ## NEX-002 — Mobile control ergonomics
 
 * Platform: Android
@@ -78,6 +80,32 @@ and sizes require ergonomic refinement.
 * Evaluate alternative sprint controls.
 * Design a combat-compatible control layout.
 * Test across different screen sizes.
+
+### Resolution
+
+Expanded mobile controls to support attacks, directional
+
+dodging, blocking, target locking, and target switching.
+
+
+
+Retained the existing movement, sprint, jump, and
+
+touchscreen camera controls.
+
+
+
+Reviewed responsive UI containers, corner anchoring,
+
+safe-area handling, and raycast configuration.
+
+### Verification
+
+Validated during Milestone 02 Android gameplay testing.
+
+Status: Resolved
+
+
 
 ## NEX-003 — Steep slope traversal through jumping
 
@@ -104,13 +132,15 @@ Retain the current behavior during early prototyping.
 Reevaluate when implementing actual world progression,
 traversal abilities and restricted exploration areas.
 
+
+
 ## NEX-004 — Characters walking on air
 
-- Platform: All
-- Severity: High
-- Status: Fixed
-- Discovered: 2026-12-14
-- Resolved: 2026-12-14
+* Platform: All
+* Severity: High
+* Status: Fixed
+* Discovered: 2026-12-14
+* Resolved: 2026-12-14
 
 ### Description
 
@@ -131,5 +161,27 @@ displacement.y = verticalDisplacement;
 
 ### Verification
 
-- Normal jumping and gravity restored.
-- Characters fall when leaving terrain boundaries.
+* Normal jumping and gravity restored.
+* Characters fall when leaving terrain boundaries.
+
+
+
+## Milestone 02 — Known Prototype Limitations
+
+|Limitation|Impact|Planned Direction|
+|-|-|-|
+|Directional strafing alignment|Some poses appear slightly angled relative to the target|Refine animation clips and facing alignment|
+|Attack foot sliding|Movement may continue during full-body attack animations|Introduce attack-specific movement rules or animation layering|
+|Blocking foot sliding|Stationary guard animation during defensive movement|Introduce defensive locomotion blending|
+|Directional dodge blending|Diagonal movement uses the nearest cardinal animation|Evaluate directional blending when required|
+|Basic enemy navigation|Enemies may struggle with complex environments|Introduce navigation and obstacle-aware behavior|
+|Limited personality differentiation|Enemy behavior can appear similar in some encounters|Expand decision-making and behavioral variation|
+|Prototype defeat handling|Defeated characters retain simplified collision and recovery behavior|Expand lifecycle and encounter systems|
+|Prototype character assets|Models do not represent final artistic direction|Develop original minimalist stylized characters|
+
+These limitations do not necessarily represent failures
+of the current milestone.
+
+They will be addressed according to gameplay requirements,
+measured performance, and future development priorities.
+

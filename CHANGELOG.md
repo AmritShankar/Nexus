@@ -6,39 +6,6 @@ All notable project changes will be documented here.
 
 ### Added
 
-* Reusable health and damage systems.
-* Training dummies and combat testing scene.
-* Data-driven melee attacks and combos.
-* Directional and multi-target hit detection.
-* Environmental attack obstruction checks.
-
-
-
-* Directional dodging and blocking.
-* Defensive damage processing.
-* Independent combat facing.
-* Autonomous enemy combat AI.
-* Three enemy combat personalities.
-* Visual attack and guard cues.
-
-
-
-* Combat targeting, lock-on and target switching.
-* Target-relative movement and aim assistance.
-* Configurable hitstop and knockback.
-* Combat health indicators.
-* Impact particles, sound effects and camera feedback.
-
-
-
-* Humanoid character models and animation retargeting.
-* Directional locomotion and airborne animations.
-* Data-driven attack and combo animations.
-* Dodge, block, hit reaction and defeat animations.
-* Combat animation priority handling.
-
-
-
 
 
 
@@ -135,4 +102,64 @@ All notable project changes will be documented here.
 * Improved vertical displacement calculation.
 * Expanded player input handling.
 * Improved movement input lifecycle validation.
+
+## \[Unreleased]
+
+## \[0.0.3] - 2026-12-16
+
+### Added
+
+* Reusable combat architecture for player and AI characters.
+* Health, damage, defeat, and health restoration systems.
+* ScriptableObject-based attack configuration.
+* Three-stage melee attack combos.
+* Directional dodging and temporary dodge immunity.
+* Directional blocking and damage reduction.
+* Enemy AI with multiple behavioral archetypes.
+* Target locking, target switching, and attack assistance.
+* Knockback and hit reaction systems.
+* Combat hitstop and camera impulse feedback.
+* Player and enemy health indicators.
+* Impact particles and audio feedback.
+* Humanoid character models and animation retargeting.
+* Directional locomotion and airborne animations.
+* Data-driven attack animations.
+* Dodge, block, hit reaction, and defeat animations.
+* Mobile combat controls using existing Input System bindings.
+
+### Changed
+
+* Extended character movement to support combat actions.
+* Improved character-facing behavior during targeting.
+* Extended prefab organization with combat-specific
+player configuration.
+* Improved combat scene organization.
+* Organized mobile controls into movement and action groups.
+* Improved responsive mobile UI configuration.
+* Established consistent prefab editing conventions.
+* Refined the project's intended visual direction.
+
+### Fixed
+
+* Incorrect vertical displacement handling that allowed
+characters to move without proper falling behavior.
+* Animation configuration mismatches encountered during
+locomotion and combat integration.
+* Mobile UI configuration and input-interference issues
+encountered during development.
+
+### Validation
+
+* Completed Combat Laboratory gameplay validation.
+* Reviewed prefab consistency and scene organization.
+* Tested Android touchscreen combat controls.
+* Created Android and Windows development builds.
+* Recorded platform performance measurements.
+
+### Known Limitations
+
+* Prototype animation alignment and foot sliding.
+* Limited enemy navigation in complex environments.
+* Simplified defeat and recovery behavior.
+* Temporary character models and animation assets.
 

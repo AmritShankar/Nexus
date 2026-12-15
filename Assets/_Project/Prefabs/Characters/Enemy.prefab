@@ -5315,13 +5315,13 @@ GameObject:
   - component: {fileID: 4529995421159965961}
   - component: {fileID: 4266709488076977899}
   - component: {fileID: 3793860211774762707}
-  - component: {fileID: 162605883591767357}
   - component: {fileID: 1026569637988665479}
+  - component: {fileID: 5003894195746566786}
   - component: {fileID: 2180837015778649246}
   - component: {fileID: 1102105645913072187}
   - component: {fileID: 6358090110684107868}
-  - component: {fileID: 5003894195746566786}
   - component: {fileID: 3452762507880240816}
+  - component: {fileID: 162605883591767357}
   m_Layer: 6
   m_Name: Enemy
   m_TagString: Untagged
@@ -5452,18 +5452,6 @@ MonoBehaviour:
   blockDamageMultiplier: 0.25
   blockMoveMultiplier: 0.45
   blockAngle: 120
---- !u!114 &162605883591767357
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7549726973075991846}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: df6b3327d2da20540a81dbbbb270059e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nexus.Diagnostics.HealthTest
 --- !u!114 &1026569637988665479
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5492,6 +5480,19 @@ MonoBehaviour:
   defenseCooldown: 1.5
   guardDuration: 0.45
   state: 0
+--- !u!114 &5003894195746566786
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7549726973075991846}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52c568905b5307f418c7653f04d7f46d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Nexus.Combat.HitReaction
+  reducedHitMultiplier: 0.35
 --- !u!114 &2180837015778649246
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5625,19 +5626,6 @@ MonoBehaviour:
   heavyHit: {fileID: 8300000, guid: 952a7bfa190eaf544a5a131217245787, type: 3}
   blockHit: {fileID: 8300000, guid: e85d2d87b57de114183ccf77a0127a61, type: 3}
   heavyThreshold: 6
---- !u!114 &5003894195746566786
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7549726973075991846}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 52c568905b5307f418c7653f04d7f46d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nexus.Combat.HitReaction
-  reducedHitMultiplier: 0.35
 --- !u!114 &3452762507880240816
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5652,6 +5640,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Nexus.Characters.CharacterAnimator
   animator: {fileID: 6367504360027301407}
   movementDampTime: 0.08
+  attackBlendTime: 0.04
+  returnBlendTime: 0.08
+  actionBlendTime: 0.04
+  hitReactionDuration: 0.25
+--- !u!114 &162605883591767357
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7549726973075991846}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df6b3327d2da20540a81dbbbb270059e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Nexus.Diagnostics.HealthTest
 --- !u!1 &7886322102453542801
 GameObject:
   m_ObjectHideFlags: 0

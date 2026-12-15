@@ -408,3 +408,138 @@ remain pending.
 
 Animation alignment, foot sliding and combat movement
 blending remain areas for further refinement.
+## 2026-12-16 — Mobile Combat Controls and Milestone 02 Completion
+
+### Milestone
+
+Milestone 02 — Combat Laboratory
+
+### Objectives
+
+- Extend the existing combat systems to touchscreen devices.
+- Validate complete combat functionality across Android and Windows.
+- Improve project organization and prefab consistency.
+- Establish a stable foundation for future power systems.
+- Complete the v0.0.3 milestone checkpoint.
+
+### Mobile Combat Controls
+
+Implemented touchscreen controls for:
+
+- Melee attacks and combo execution.
+- Directional dodging.
+- Defensive blocking.
+- Target locking.
+- Target switching.
+
+Retained the existing movement joystick, sprint, jump,
+and touchscreen camera controls.
+
+The controls use Unity Input System On-Screen Controls
+and existing virtual gamepad bindings.
+
+No separate mobile combat logic was introduced.
+
+This allows keyboard, physical gamepad, and touchscreen
+inputs to interact with the same gameplay systems.
+
+### Responsive UI
+
+- Organized movement and action controls into separate
+  RectTransform containers.
+- Maintained corner-relative positioning for mobile controls.
+- Retained safe-area support for device-specific screen insets.
+- Reviewed UI raycasting to prevent input interference.
+- Tested standard, ultrawide, and extreme aspect ratios.
+
+Reference test resolutions included:
+
+- 1920 x 1080
+- 2412 x 1080
+- Extreme 32:9 aspect ratio
+
+### Project Organization
+
+- Reviewed project folders and asset naming.
+- Organized training dummies and active enemies into
+  separate Hierarchy groups.
+- Reviewed character component organization.
+- Retained feature-specific scripts with clear responsibilities.
+- Reviewed prefab inheritance and intentional overrides.
+- Preserved the original traversal sandbox.
+
+### Prefab Conventions
+
+Established the following editing conventions:
+
+- Player: Shared traversal foundation.
+- Player_Combat: Combat-specific player configuration.
+- Enemy: Shared enemy functionality.
+- Scene instances: Encounter-specific references, personalities,
+  balancing values, and placement.
+
+Permanent prefab changes should preferably be made directly
+in Prefab Mode.
+
+Scene-specific overrides should not be applied indiscriminately
+to shared prefab assets.
+
+### Gameplay Validation
+
+Reviewed the integrated behavior of:
+
+- Character movement and airborne states.
+- Melee attacks and attack combinations.
+- Blocking and dodge immunity.
+- Enemy behavior and targeting.
+- Health, damage, defeat, and health restoration.
+- Hit reactions, knockback, and hitstop.
+- Combat animations and audiovisual feedback.
+- Mobile controls and responsive layout.
+
+The original movement-only sandbox was retained for
+compatibility and future isolated testing.
+
+### Platform Validation
+
+Completed development-build testing on:
+
+- Android
+- Windows
+
+Performance measurements were recorded separately in
+PerformanceLog.md.
+
+Manual Profiler connections were used where automatic
+player discovery was unavailable.
+
+### Design Decisions
+
+- Preserve gameplay-authoritative combat timing.
+- Keep animation and presentation separate from damage logic.
+- Reuse gameplay systems across input platforms.
+- Prefer targeted optimization based on measured performance.
+- Avoid unnecessary architectural complexity.
+- Retain Mixamo humanoids as temporary prototype assets.
+- Pursue a minimalist, stylized, low-complexity visual direction.
+
+### Remaining Limitations
+
+- Full-body combat animations may produce foot sliding.
+- Directional strafing requires further visual refinement.
+- Enemy navigation is currently suitable for simple arenas.
+- Enemy personalities require further behavioral refinement.
+- Defeat and recovery remain prototype-level systems.
+
+These limitations will be addressed according to future
+gameplay requirements.
+
+### Outcome
+
+Milestone 02 establishes a reusable third-person combat
+foundation with shared player and enemy systems,
+directional movement, defensive mechanics, targeting,
+animation, audiovisual feedback, and mobile input.
+
+The project is ready to proceed to Milestone 03 —
+Power Laboratory, following final release verification.
