@@ -868,11 +868,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 363952201}
   m_CullTransparentMesh: 1
---- !u!1 &367363853 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7549726973075991846, guid: 7334a4131d12f7b45a20b8c224147e4f, type: 3}
-  m_PrefabInstance: {fileID: 1815347821}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &458498653
 GameObject:
   m_ObjectHideFlags: 0
@@ -1141,19 +1136,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2846573440196408540, guid: 7334a4131d12f7b45a20b8c224147e4f, type: 3}
   m_PrefabInstance: {fileID: 1815347821}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &616109345
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 367363853}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 52c568905b5307f418c7653f04d7f46d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nexus.Combat.HitReaction
-  reducedHitMultiplier: 0.35
 --- !u!1 &621077398
 GameObject:
   m_ObjectHideFlags: 0
@@ -2869,10 +2851,6 @@ PrefabInstance:
       propertyPath: defenseCooldown
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 2180837015778649246, guid: 7334a4131d12f7b45a20b8c224147e4f, type: 3}
-      propertyPath: hitMaterial
-      value: 
-      objectReference: {fileID: 2100000, guid: c43d655068a41de45b88ed3e005b7774, type: 2}
     - target: {fileID: 2846573440196408540, guid: 7334a4131d12f7b45a20b8c224147e4f, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2
@@ -2924,10 +2902,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 7549726973075991846, guid: 7334a4131d12f7b45a20b8c224147e4f, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 616109345}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7334a4131d12f7b45a20b8c224147e4f, type: 3}
 --- !u!1 &1823786185
 GameObject:
@@ -3304,11 +3279,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1832207623}
   m_CullTransparentMesh: 1
---- !u!1 &1895682129 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 9182638574712395300, guid: 5fa3ba41f92ac2f4c9b7b8858af3ed2c, type: 3}
-  m_PrefabInstance: {fileID: 7848857205388168721}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1968540856
 GameObject:
   m_ObjectHideFlags: 0
@@ -3809,7 +3779,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4877280613116065260, guid: 5fa3ba41f92ac2f4c9b7b8858af3ed2c, type: 3}
   m_PrefabInstance: {fileID: 7848857205388168721}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1895682129}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0ad37f9b2ff6adf469c1cab69eeef5c5, type: 3}
@@ -3820,78 +3790,12 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2803869982251828432, guid: 5fa3ba41f92ac2f4c9b7b8858af3ed2c, type: 3}
   m_PrefabInstance: {fileID: 7848857205388168721}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1895682129}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a2562854f3121f6458b0a2ffb4b15558, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Nexus.Combat.Health
---- !u!114 &5047357332929224233
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1895682129}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ae9e15b97e0852845a5ea85cfd13127a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nexus.Combat.ImpactCamera
-  shakeIntensity: 0.5
---- !u!114 &5047357332929224234
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1895682129}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 180ecf9b41d478f468eb3e9083753217, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineImpulseSource
-  ImpulseDefinition:
-    ImpulseChannel: 1
-    ImpulseShape: 2
-    CustomImpulseShape:
-      serializedVersion: 2
-      m_Curve: []
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    ImpulseDuration: 0.12
-    ImpulseType: 0
-    DissipationRate: 0.25
-    RawSignal: {fileID: 0}
-    AmplitudeGain: 1
-    FrequencyGain: 1
-    RepeatMode: 0
-    Randomize: 1
-    TimeEnvelope:
-      AttackShape:
-        serializedVersion: 2
-        m_Curve: []
-        m_PreInfinity: 2
-        m_PostInfinity: 2
-        m_RotationOrder: 4
-      DecayShape:
-        serializedVersion: 2
-        m_Curve: []
-        m_PreInfinity: 2
-        m_PostInfinity: 2
-        m_RotationOrder: 4
-      AttackTime: 0
-      SustainTime: 0.2
-      DecayTime: 0.7
-      ScaleWithImpact: 1
-      HoldForever: 0
-    ImpactRadius: 100
-    DirectionMode: 0
-    DissipationMode: 2
-    DissipationDistance: 100
-    PropagationSpeed: 343
-  DefaultVelocity: {x: 0, y: -1, z: 0}
 --- !u!1001 &7848857205388168721
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3900,10 +3804,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 5519771468246818759, guid: 5fa3ba41f92ac2f4c9b7b8858af3ed2c, type: 3}
-      propertyPath: hitstopEnabled
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 7221429112779774755, guid: 5fa3ba41f92ac2f4c9b7b8858af3ed2c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -3951,13 +3851,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 9182638574712395300, guid: 5fa3ba41f92ac2f4c9b7b8858af3ed2c, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 5047357332929224234}
-    - targetCorrespondingSourceObject: {fileID: 9182638574712395300, guid: 5fa3ba41f92ac2f4c9b7b8858af3ed2c, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 5047357332929224233}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5fa3ba41f92ac2f4c9b7b8858af3ed2c, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

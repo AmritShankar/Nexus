@@ -65,6 +65,8 @@ namespace Nexus.Characters {
             verticalVelocity <= 0f;
 
         public bool IsDodging => dodgeTimeRemaining > 0f;
+        public Vector3 DodgeDirection =>
+            IsDodging ? planarVelocity.normalized : Vector3.zero;
 
         public float VerticalVelocity => verticalVelocity;
 

@@ -30,6 +30,13 @@ namespace Nexus.Combat {
         [SerializeField, Min(0.01f)]
         private float recovery = 0.28f;
 
+        [Header("Animation")]
+        [SerializeField]
+        private string animationState = "Quick";
+
+        [SerializeField]
+        private AnimationClip animationClip;
+
         public int Damage => damage;
         public float Range => range;
         public float Angle => angle;
@@ -39,5 +46,7 @@ namespace Nexus.Combat {
         public float Duration => windUp + recovery;
         public float KnockbackSpeed => knockbackSpeed;
         public float HitstopDuration => hitstopDuration;
+        public string AnimationState => animationState;
+        public AnimationClip AnimationClip => animationClip;
     }
 }

@@ -39,6 +39,8 @@ namespace Nexus.Combat {
         public bool IsAttacking => activeAttack != null;
         public AttackData CurrentAttack => activeAttack;
         public bool IsWindingUp => IsAttacking && !hitApplied;
+        public uint AttackSequence { get; private set; }
+
         public AttackData FirstAttack =>
             combo != null && combo.Length > 0
             ? combo[0]
@@ -96,6 +98,8 @@ namespace Nexus.Combat {
 
             hitApplied = false;
             nextAttackQueued = false;
+
+            AttackSequence++;
         }
 
         private void LateUpdate() {

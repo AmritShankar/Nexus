@@ -394,3 +394,17 @@ group combat remain pending.
 
 Character animations and final combat presentation
 remain pending.
+## Milestone 02 — Character Animation
+
+- Integrated humanoid character models using Mixamo.
+- Implemented shared locomotion and airborne blend trees.
+- Added directional combat movement animations.
+- Integrated data-driven attack animations.
+- Added directional dodge and blocking animations.
+- Implemented hit reactions and defeat animations.
+- Established animation priority rules.
+- Preserved code-driven movement and combat timing.
+- Established consistent prefab editing conventions.
+
+Animation alignment, foot sliding and combat movement
+blending remain areas for further refinement.

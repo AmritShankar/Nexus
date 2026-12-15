@@ -26,3 +26,15 @@ before integration and distribution.
 Source: Original procedural audio generated with ChatGPT
 for the NEXUS prototype.
 No third-party audio samples used.
+### Humanoid Characters and Animations
+
+Source: Adobe Mixamo
+Website: https://www.mixamo.com/
+
+Usage:
+- Prototype player and enemy character models.
+- Locomotion and airborne animations.
+- Attack, dodge, block and reaction animations.
+
+Imported as FBX assets and configured for
+Unity Humanoid animation retargeting.

@@ -19,3 +19,5 @@ MonoBehaviour:
   knockbackSpeed: 3.5
   hitstopDuration: 0.035
   recovery: 0.45
+  animationState: Quick
+  animationClip: {fileID: -203655887218126122, guid: 691344fbd786ad7469f0dc3de42fc3a0, type: 3}

@@ -31,6 +31,14 @@ All notable project changes will be documented here.
 
 
 
+* Humanoid character models and animation retargeting.
+* Directional locomotion and airborne animations.
+* Data-driven attack and combo animations.
+* Dodge, block, hit reaction and defeat animations.
+* Combat animation priority handling.
+
+
+
 
 
 
