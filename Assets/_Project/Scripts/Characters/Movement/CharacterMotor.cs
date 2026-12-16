@@ -50,6 +50,7 @@ namespace Nexus.Characters {
         private float maxKnockbackSpeed = 12f;
 
         private CharacterController characterController;
+        private CharacterModifiers modifiers;
 
         private Vector3 planarVelocity;
         private float verticalVelocity;
@@ -68,6 +69,16 @@ namespace Nexus.Characters {
         public Vector3 DodgeDirection =>
             IsDodging ? planarVelocity.normalized : Vector3.zero;
 
+        public float MovementSpeedMultiplier =>
+            modifiers != null && modifiers.isActiveAndEnabled
+                ? modifiers.MovementSpeedMultiplier
+                : 1f;
+
+        public float KnockbackReceivedMultiplier =>
+            modifiers != null && modifiers.isActiveAndEnabled
+                ? modifiers.KnockbackReceivedMultiplier
+                : 1f;
+
         public float VerticalVelocity => verticalVelocity;
 
         public float PlanarSpeed => planarVelocity.magnitude;
@@ -75,6 +86,7 @@ namespace Nexus.Characters {
         private void Awake() {
             characterController =
                 GetComponent<CharacterController>();
+            modifiers = GetComponent<CharacterModifiers>();
         }
 
         public void Teleport(Vector3 position, Quaternion rotation) {
@@ -152,7 +164,8 @@ namespace Nexus.Characters {
             bool grounded,
             float deltaTime) {
             float targetSpeed =
-                sprintHeld ? sprintSpeed : moveSpeed;
+                 (sprintHeld ? sprintSpeed : moveSpeed)
+                 * MovementSpeedMultiplier;
 
             Vector3 targetVelocity = direction * targetSpeed;
 
@@ -348,6 +361,8 @@ namespace Nexus.Characters {
                 direction.sqrMagnitude < 0.0001f) {
                 return;
             }
+
+            speed *= KnockbackReceivedMultiplier;
 
             knockbackVelocity +=
                 direction.normalized * speed;

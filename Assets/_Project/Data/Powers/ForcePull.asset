@@ -12,14 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0ba3d74dac16db4f824b732d42c0a84, type: 3}
   m_Name: ForcePull
   m_EditorClassIdentifier: Assembly-CSharp::Nexus.Powers.ForcePull
-  cooldown: 2
+  cooldown: 3
+  energyCost: 35
+  allowAirborne: 1
   range: 8
   targetingAngle: 90
   pullSpeed: 12
   originHeight: 0.9
   targetLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   obstacleLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 1

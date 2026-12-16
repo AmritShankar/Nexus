@@ -12,14 +12,27 @@ All notable project changes will be documented here.
 * Force Pull experimental targeted attraction ability.
 * Two independently managed power slots.
 * Keyboard, gamepad and mobile power activation bindings.
+* Experimental power energy and regeneration system.
+* Ability-specific resource costs and airborne restrictions.
+* Player energy HUD.
+* Data-driven temporary character modifier definitions.
+* Independent modifier duration and refresh management.
+* Movement speed and received-knockback multipliers.
+* Reusable modifier application ability.
+* Haste, Slow and Anchor experimental abilities.
+* Shared directional power targeting utility.Separated player power input from ability execution.
 
 
 
 ### Changed
 
-* Separated player power input from ability execution.
+
+
 * Introduced success-based ability activation and cooldowns.
 * Extended existing external movement forces to support experimental power interactions.
+* Integrated resource availability into ability activation.
+* Extended CharacterMotor with optional modifier support.
+* Refactored Force Pull to reuse shared directional targeting.
 
 
 

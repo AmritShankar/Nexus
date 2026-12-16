@@ -630,3 +630,134 @@ Mobile controls reuse existing virtual gamepad bindings.
 Introduce power resources, activation costs, configurable
 restrictions, and cooldown management refinements.
 
+
+## 2026-12-16 — Power Resources and Temporary Character Modifiers
+
+### Milestone
+
+Milestone 03 — Power Laboratory
+
+### Completed Steps
+
+- 3.3 — Power Resources and Activation Rules.
+- 3.4 — Temporary Effects and Character Modifiers.
+
+### Power Resources
+
+Introduced PowerEnergy as an experimental shared resource
+for equipped abilities.
+
+Initial configuration:
+
+| Property | Value |
+| --- | --- |
+| Maximum Energy | 100 |
+| Regeneration Rate | 15 per second |
+| Regeneration Delay | 2.5 seconds |
+| Force Pulse Cost | 25 |
+| Force Pull Cost | 35 |
+
+Ability activation now checks resource availability,
+cooldowns, character state, and airborne restrictions.
+
+Energy is consumed only after successful execution.
+
+Regeneration and cooldowns use scaled gameplay time.
+Repeated energy consumption postpones regeneration.
+
+Added PowerEnergyBar to display the current resource
+through a responsive, non-interactive HUD element.
+
+Energy remains an experimental resource model rather
+than a mandatory rule for every canonical power system.
+
+### Temporary Character Modifiers
+
+Introduced data-driven temporary character effects.
+
+CharacterModifier assets define duration and stat
+multipliers without storing individual runtime state.
+
+CharacterModifiers manages active effects, independent
+expiration times, refresh behavior, and cached combined
+multipliers for individual characters.
+
+Initial modifier types affect:
+
+- Effective locomotion speed.
+- Incoming knockback strength.
+
+Base character properties remain unchanged.
+
+### Stacking Rules
+
+- Reapplying the same modifier refreshes its duration.
+- Different modifier assets can coexist.
+- Compatible multipliers combine multiplicatively.
+- Expiration removes only the relevant effect.
+- Defeat and component disabling clear temporary effects.
+- Prototype safety limits constrain combined multipliers.
+
+### Experimental Abilities
+
+| Ability | Effect | Duration | Cost | Cooldown |
+| --- | --- | --- | --- | --- |
+| Haste | 1.5x movement speed | 5 s | 20 | 8 s |
+| Slow | 0.5x target movement speed | 4 s | 25 | 6 s |
+| Anchor | 0.35x received knockback | 6 s | 25 | 9 s |
+
+All three abilities use the same ApplyModifier
+implementation with different data configurations.
+
+Haste and Anchor target the caster.
+Slow targets an eligible character within a forward cone.
+
+Anchor currently requires grounded activation.
+
+### Architecture
+
+- PowerEnergy manages resource capacity and recovery.
+- PowerEnergyBar displays the current energy reserve.
+- CharacterModifier defines reusable effect configuration.
+- CharacterModifiers manages per-character runtime effects.
+- ApplyModifier applies effects through the ability system.
+- PowerTargeting provides reusable directional targeting.
+- CharacterMotor consumes effective movement and
+  received-knockback multipliers.
+
+Refactored ForcePull to reuse PowerTargeting.
+
+Preserved the existing movement, dodge, gravity,
+combat damage, and ability input systems.
+
+Modifier support remains optional for characters.
+
+### Design Decisions
+
+- Separate effects from the abilities that apply them.
+- Avoid permanently modifying original character stats.
+- Keep runtime effect state independent of shared assets.
+- Reuse ability implementations through data configuration.
+- Preserve opportunities for environmental and biological
+  effects outside conventional combat.
+- Retain two experimental power slots.
+- Keep canonical power-system identities independent
+  of the current experimental energy model.
+
+### Current Limitations
+
+- Effects currently have no dedicated visual indicators.
+- Only movement and received-knockback modifiers exist.
+- Effect stacking uses simplified multiplicative rules.
+- Runtime loadout management is not implemented.
+- Directional targeting does not prioritize the exact
+  locked-on target.
+- Locomotion animations may require refinement when
+  character speed is significantly modified.
+- Experimental character components remain scene overrides.
+
+### Next
+
+Introduce projectiles, movable environmental objects,
+and broader force interactions.
+
