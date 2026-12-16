@@ -6,6 +6,21 @@ All notable project changes will be documented here.
 
 ### Added
 
+* Power Laboratory development scene.
+* Reusable ScriptableObject-based ability foundation.
+* Force Pulse experimental repulsion ability.
+* Force Pull experimental targeted attraction ability.
+* Two independently managed power slots.
+* Keyboard, gamepad and mobile power activation bindings.
+
+
+
+### Changed
+
+* Separated player power input from ability execution.
+* Introduced success-based ability activation and cooldowns.
+* Extended existing external movement forces to support experimental power interactions.
+
 
 
 

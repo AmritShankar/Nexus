@@ -543,3 +543,90 @@ animation, audiovisual feedback, and mobile input.
 
 The project is ready to proceed to Milestone 03 —
 Power Laboratory, following final release verification.
+
+## 2026-12-16 — Power Laboratory: Ability Foundation
+
+### Milestone
+
+Milestone 03 — Power Laboratory
+
+### Completed Steps
+
+- 3.1 — Ability Foundation and Force Pulse.
+- 3.2 — Directional and Targeted Powers.
+
+### Implementation
+
+Created Dev_Power as an isolated experimentation scene
+derived from Dev_Combat.
+
+Introduced a reusable ability foundation using
+ScriptableObject-based power definitions.
+
+Implemented two experimental abilities:
+
+| Ability | Behavior | Range | Cooldown |
+| --- | --- | --- | --- |
+| Force Pulse | Radial outward displacement | 4 m | 2 s |
+| Force Pull | Directional single-target attraction | 8 m | 3 s |
+
+Both abilities reuse CharacterMotor's external movement
+and knockback functionality without duplicating movement
+or damage systems.
+
+Neither ability directly deals damage.
+
+### Architecture
+
+- PowerAbility defines the shared ability contract.
+- ForcePulse implements radial repulsion.
+- ForcePull implements directional target selection
+  and attraction.
+- PowerCaster manages activation and independent
+  cooldowns for two equipped power slots.
+- PlayerPowerInput handles player activation requests.
+
+Ability execution reports whether activation succeeded.
+
+Cooldowns are applied only after successful execution.
+Force Pulse may activate without nearby targets, while
+Force Pull requires a valid target.
+
+Runtime cooldown state belongs to the character rather
+than the shared ability asset.
+
+### Input Integration
+
+| Action | Keyboard | Gamepad |
+| --- | --- | --- |
+| Primary Power | R | Button West |
+| Secondary Power | T | Button North |
+
+Mobile controls reuse existing virtual gamepad bindings.
+
+### Design Decisions
+
+- Preserve gameplay-authoritative movement.
+- Separate input from ability execution.
+- Reuse established combat functionality.
+- Introduce powers that provide utility beyond damage.
+- Keep experimental abilities independent of canonical
+  power-system classifications.
+- Preserve Dev_Combat as a stable testing environment.
+
+### Current Limitations
+
+- Force effects use existing horizontal knockback.
+- Force Pull selects the nearest eligible target
+  within a directional cone.
+- Exact locked-target prioritization is not yet integrated.
+- External forces do not yet respect force-specific
+  resistance or defensive properties.
+- Power-specific visual and audio feedback is pending.
+- Power components remain experimental scene overrides.
+
+### Next
+
+Introduce power resources, activation costs, configurable
+restrictions, and cooldown management refinements.
+
