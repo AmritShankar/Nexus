@@ -1,6 +1,14 @@
 using UnityEngine;
 
 namespace Nexus.Powers {
+    public enum PowerCastPattern {
+        None,
+        Outward,
+        Inward,
+        Forward,
+        Rise
+    }
+
     public abstract class PowerAbility : ScriptableObject {
         [Header("Activation")]
         [SerializeField, Min(0f)]
@@ -12,11 +20,27 @@ namespace Nexus.Powers {
         [SerializeField]
         private bool allowAirborne = true;
 
+        [Header("Feedback")]
+        [SerializeField]
+        private PowerCastPattern castPattern;
+
+        [SerializeField]
+        private Color castColor = Color.white;
+
+        [SerializeField, Min(0.1f)]
+        private float castEffectSize = 1f;
+
+        [SerializeField]
+        private AudioClip castSound;
+
         public float Cooldown => cooldown;
-
         public int EnergyCost => energyCost;
-
         public bool AllowAirborne => allowAirborne;
+
+        public PowerCastPattern CastPattern => castPattern;
+        public Color CastColor => castColor;
+        public float CastEffectSize => castEffectSize;
+        public AudioClip CastSound => castSound;
 
         public abstract bool TryExecute(GameObject caster);
     }

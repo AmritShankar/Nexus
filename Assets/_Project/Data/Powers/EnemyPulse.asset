@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 147c410a2776c1e40adc73a7af1abdf7, type: 3}
+  m_Name: EnemyPulse
+  m_EditorClassIdentifier: Assembly-CSharp::Nexus.Powers.ForcePulse
+  cooldown: 4
+  energyCost: 25
+  allowAirborne: 0
+  castPattern: 1
+  castColor: {r: 0.95686275, g: 0.7058824, b: 0.35686275, a: 1}
+  castEffectSize: 4
+  castSound: {fileID: 8300000, guid: 065808d88f9d2454d96c55d973c0ea08, type: 3}
+  radius: 4
+  knockbackSpeed: 8
+  originHeight: 0.9
+  physicsImpulse: 5
+  physicsLayers:
+    serializedVersion: 2
+    m_Bits: 384
+  targetLayers:
+    serializedVersion: 2
+    m_Bits: 8
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 1

@@ -112,9 +112,11 @@ namespace Nexus.Powers {
                     caster,
                     body.worldCenterOfMass);
 
-                body.AddForce(
-                    direction * physicsImpulse,
-                    ForceMode.Impulse);
+                PhysicsForce.ApplyImpulse(
+                    body,
+                    direction,
+                    physicsImpulse,
+                    caster);
 
                 affectedBodies.Add(body);
             }

@@ -61,9 +61,11 @@ namespace Nexus.Powers {
                     direction,
                     pullSpeed);
             } else {
-                target.Body.AddForce(
-                    direction * physicsImpulse,
-                    ForceMode.Impulse);
+                PhysicsForce.ApplyImpulse(
+                    target.Body,
+                    direction,
+                    physicsImpulse,
+                    caster);
             }
 
             return true;

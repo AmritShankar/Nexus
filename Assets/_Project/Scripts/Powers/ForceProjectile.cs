@@ -10,8 +10,18 @@ namespace Nexus.Powers {
         private SphereCollider projectileCollider;
 
         private GameObject owner;
+        private Collider[] ownerColliders;
+
+        [Header("Feedback")]
+        [SerializeField]
+        private ParticleSystem impactEffect;
+
+        private float referenceSpeed;
         private float knockbackSpeed;
+
         private bool hasImpacted;
+        public GameObject Owner => owner;
+        public bool HasImpacted => hasImpacted;
 
         private void Awake() {
             body = GetComponent<Rigidbody>();
@@ -24,24 +34,43 @@ namespace Nexus.Powers {
             float speed,
             float lifetime,
             float impactKnockback) {
-            owner = caster;
+            referenceSpeed = Mathf.Max(0.1f, speed);
             knockbackSpeed = impactKnockback;
 
-            IgnoreOwnerCollisions();
+            TransferOwnership(caster);
 
             body.linearVelocity = direction.normalized * speed;
 
             Destroy(gameObject, lifetime);
         }
 
-        private void IgnoreOwnerCollisions() {
-            Collider[] ownerColliders =
-                owner.GetComponentsInChildren<Collider>();
+        public void TransferOwnership(GameObject newOwner) {
+            if (newOwner == null ||
+                newOwner == owner ||
+                hasImpacted) {
+                return;
+            }
+
+            SetOwnerCollisionIgnored(false);
+
+            owner = newOwner;
+            ownerColliders = owner.GetComponentsInChildren<Collider>();
+
+            SetOwnerCollisionIgnored(true);
+        }
+
+        private void SetOwnerCollisionIgnored(bool ignored) {
+            if (ownerColliders == null)
+                return;
 
             foreach (Collider ownerCollider in ownerColliders) {
+                if (ownerCollider == null)
+                    continue;
+
                 Physics.IgnoreCollision(
                     projectileCollider,
-                    ownerCollider);
+                    ownerCollider,
+                    ignored);
             }
         }
 
@@ -52,12 +81,24 @@ namespace Nexus.Powers {
             CharacterMotor target =
                 collision.collider.GetComponentInParent<CharacterMotor>();
 
-            if (target != null && target.gameObject == owner)
-                return;
+            if (target != null && target.isActiveAndEnabled)
+                ApplyCharacterImpact(target, collision);
 
-            hasImpacted = true;
+            if (impactEffect != null) {
+                Vector3 impactPosition =
+                    collision.contactCount > 0
+                        ? collision.GetContact(0).point
+                        : transform.position;
 
-            if (target != null)
+                Instantiate(
+                    impactEffect,
+                    impactPosition,
+                    Quaternion.identity);
+            }
+
+            Destroy(gameObject);
+
+            if (target != null && target.isActiveAndEnabled)
                 ApplyCharacterImpact(target, collision);
 
             Destroy(gameObject);
@@ -81,9 +122,19 @@ namespace Nexus.Powers {
             if (direction.sqrMagnitude < 0.0001f)
                 return;
 
+            direction.Normalize();
+
+            float impactSpeed = Mathf.Abs(
+                Vector3.Dot(collision.relativeVelocity, direction));
+
+            float impactMultiplier = Mathf.Clamp(
+                impactSpeed / referenceSpeed,
+                0f,
+                2f);
+
             target.AddKnockback(
-                direction.normalized,
-                knockbackSpeed);
+                direction,
+                knockbackSpeed * impactMultiplier);
         }
     }
 }

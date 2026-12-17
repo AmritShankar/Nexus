@@ -1,3 +1,4 @@
+using System;
 using Nexus.Characters;
 using Nexus.Combat;
 using UnityEngine;
@@ -22,12 +23,19 @@ namespace Nexus.Powers {
 
         private float nextPrimaryCastTime;
         private float nextSecondaryCastTime;
+        public event Action<PowerAbility> CastSucceeded;
 
         public float PrimaryCooldownRemaining =>
             Mathf.Max(0f, nextPrimaryCastTime - Time.time);
 
         public float SecondaryCooldownRemaining =>
             Mathf.Max(0f, nextSecondaryCastTime - Time.time);
+
+        public bool CanCastPrimary =>
+            CanCast(primaryAbility, nextPrimaryCastTime);
+
+        public bool CanCastSecondary =>
+            CanCast(secondaryAbility, nextSecondaryCastTime);
 
         public bool CanUsePowers =>
             isActiveAndEnabled &&
@@ -87,10 +95,11 @@ namespace Nexus.Powers {
 
             // Charge only after successful execution.
             energy.Spend(ability.EnergyCost);
-
             nextCastTime = Time.time + ability.Cooldown;
 
-            return true;
+            CastSucceeded?.Invoke(ability);
+
+            return true; 
         }
     }
 }

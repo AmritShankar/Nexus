@@ -844,3 +844,42 @@ modifier abilities.
 Develop emergent interactions between powers,
 projectiles, characters and environmental objects.
 
+
+## 2026-12-17 — Emergent Interactions, Enemy Powers and Feedback
+
+### Completed Systems
+
+- Momentum-dependent environmental knockback.
+- Velocity-dependent projectile impacts.
+- Projectile ownership transfer through force manipulation.
+- Shared physical impulse application.
+- Enemy power activation using existing resource rules.
+- Ranged power behavior for Skirmisher.
+- Predictive projectile counterplay for Defender.
+- Enemy casting preparation indicators.
+- Successful power activation events.
+- Configurable power particle patterns and audio.
+- Original synthesized power sound effects.
+- Projectile trails and self-cleaning impact effects.
+
+### Design Decisions
+
+- Preserve shared activation rules for players and enemies.
+- Keep environmental interactions mass-dependent.
+- Separate audiovisual feedback from gameplay execution.
+- Use lightweight Particle Systems for mobile compatibility.
+- Configure feedback through existing ability assets.
+- Retain experimental character additions as scene overrides.
+
+### Refinements
+
+- Improved Defender's projectile counter timing and impulse.
+- Excluded already impacted projectiles from threat detection.
+
+### Pending
+
+- Projectile and environmental HP damage integration.
+- Persistent modifier and target-specific visual effects.
+- Power cooldown and availability indicators.
+- Final milestone validation and performance review.
+

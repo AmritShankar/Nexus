@@ -29,6 +29,12 @@ All notable project changes will be documented here.
 * Projectile spawn clearance and lifetime management.
 * Mass-dependent attraction and repulsion.
 * Projectile trajectory manipulation through external forces.
+* Momentum-sensitive environmental and projectile impacts.
+* Projectile ownership transfer and counterplay.
+* Enemy power casting and predictive projectile defense.
+* Data-driven power visual and audio feedback.
+* Original power sound effects.
+* Projectile trails and impact effects.
 
 
 
@@ -44,6 +50,9 @@ All notable project changes will be documented here.
 * Extended Force Pulse to affect physical objects and projectiles.
 * Extended Force Pull to support character and Rigidbody targets.
 * Generalized shared directional power targeting.
+* Centralized physical impulse application.
+* Improved Defender's projectile counter timing and strength.
+* Separated successful ability execution from audiovisual feedback.
 
 
 

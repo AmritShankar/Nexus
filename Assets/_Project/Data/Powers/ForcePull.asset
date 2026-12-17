@@ -15,6 +15,10 @@ MonoBehaviour:
   cooldown: 3
   energyCost: 35
   allowAirborne: 1
+  castPattern: 2
+  castColor: {r: 0.6627451, g: 0.5411765, b: 0.77254903, a: 1}
+  castEffectSize: 1.2
+  castSound: {fileID: 8300000, guid: a0b3129d5b55e5d45a2f99e5db33234b, type: 3}
   range: 8
   targetingAngle: 90
   pullSpeed: 12
