@@ -19,6 +19,10 @@ MonoBehaviour:
   targetingAngle: 90
   pullSpeed: 12
   originHeight: 0.9
+  physicsImpulse: 3
+  physicsLayers:
+    serializedVersion: 2
+    m_Bits: 384
   targetLayers:
     serializedVersion: 2
     m_Bits: 64

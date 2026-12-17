@@ -20,7 +20,15 @@ All notable project changes will be documented here.
 * Movement speed and received-knockback multipliers.
 * Reusable modifier application ability.
 * Haste, Slow and Anchor experimental abilities.
-* Shared directional power targeting utility.Separated player power input from ability execution.
+* Shared directional power targeting utility.
+* Separated player power input from ability execution.
+* Physical environment testing objects with varied masses.
+* Dedicated physics object and projectile layers.
+* Reusable physical projectile and launching systems.
+* Force Bolt experimental ability.
+* Projectile spawn clearance and lifetime management.
+* Mass-dependent attraction and repulsion.
+* Projectile trajectory manipulation through external forces.
 
 
 
@@ -33,6 +41,9 @@ All notable project changes will be documented here.
 * Integrated resource availability into ability activation.
 * Extended CharacterMotor with optional modifier support.
 * Refactored Force Pull to reuse shared directional targeting.
+* Extended Force Pulse to affect physical objects and projectiles.
+* Extended Force Pull to support character and Rigidbody targets.
+* Generalized shared directional power targeting.
 
 
 

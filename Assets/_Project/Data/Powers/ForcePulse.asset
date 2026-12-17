@@ -14,10 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Nexus.Powers.ForcePulse
   cooldown: 2
   energyCost: 25
-  allowAirborne: 0
+  allowAirborne: 1
   radius: 4
   knockbackSpeed: 12
   originHeight: 0.9
+  physicsImpulse: 3
+  physicsLayers:
+    serializedVersion: 2
+    m_Bits: 384
   targetLayers:
     serializedVersion: 2
     m_Bits: 64

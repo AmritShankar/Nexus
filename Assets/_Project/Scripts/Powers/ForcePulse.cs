@@ -18,6 +18,13 @@ namespace Nexus.Powers {
         [SerializeField, Min(0f)]
         private float originHeight = 0.9f;
 
+        [Header("Physics Objects")]
+        [SerializeField, Min(0f)]
+        private float physicsImpulse = 3f;
+
+        [SerializeField]
+        private LayerMask physicsLayers;
+
         [Header("Filtering")]
         [SerializeField]
         private LayerMask targetLayers;
@@ -29,6 +36,15 @@ namespace Nexus.Powers {
             Vector3 origin = caster.transform.position
                              + Vector3.up * originHeight;
 
+            PushCharacters(caster, origin);
+            PushPhysicsObjects(caster, origin);
+
+            return true;
+        }
+
+        private void PushCharacters(
+            GameObject caster,
+            Vector3 origin) {
             Collider[] colliders = Physics.OverlapSphere(
                 origin,
                 radius,
@@ -43,39 +59,89 @@ namespace Nexus.Powers {
 
                 if (target == null ||
                     target.gameObject == caster ||
+                    !target.isActiveAndEnabled ||
                     affectedTargets.Contains(target)) {
                     continue;
                 }
 
-                Health targetHealth = target.GetComponent<Health>();
+                Health health = target.GetComponent<Health>();
 
-                if (targetHealth != null && !targetHealth.IsAlive)
+                if (health != null && !health.IsAlive)
                     continue;
 
-                if (Physics.Linecast(
-                    origin,
-                    hit.bounds.center,
-                    obstacleLayers,
-                    QueryTriggerInteraction.Ignore)) {
+                if (IsObstructed(origin, hit.bounds.center))
                     continue;
-                }
 
-                Vector3 direction = target.transform.position
-                                    - caster.transform.position;
-
-                direction.y = 0f;
-
-                if (direction.sqrMagnitude < 0.0001f)
-                    direction = caster.transform.forward;
+                Vector3 direction = GetOutwardDirection(
+                    caster,
+                    target.transform.position);
 
                 target.AddKnockback(
-                    direction.normalized,
+                    direction,
                     knockbackSpeed);
 
                 affectedTargets.Add(target);
             }
+        }
 
-            return true;
+        private void PushPhysicsObjects(
+            GameObject caster,
+            Vector3 origin) {
+            Collider[] colliders = Physics.OverlapSphere(
+                origin,
+                radius,
+                physicsLayers,
+                QueryTriggerInteraction.Ignore);
+
+            HashSet<Rigidbody> affectedBodies = new();
+
+            foreach (Collider hit in colliders) {
+                Rigidbody body = hit.attachedRigidbody;
+
+                if (body == null ||
+                    body.isKinematic ||
+                    body.gameObject == caster ||
+                    affectedBodies.Contains(body)) {
+                    continue;
+                }
+
+                if (IsObstructed(origin, hit.bounds.center))
+                    continue;
+
+                Vector3 direction = GetOutwardDirection(
+                    caster,
+                    body.worldCenterOfMass);
+
+                body.AddForce(
+                    direction * physicsImpulse,
+                    ForceMode.Impulse);
+
+                affectedBodies.Add(body);
+            }
+        }
+
+        private Vector3 GetOutwardDirection(
+            GameObject caster,
+            Vector3 targetPosition) {
+            Vector3 direction =
+                targetPosition - caster.transform.position;
+
+            direction.y = 0f;
+
+            if (direction.sqrMagnitude < 0.0001f)
+                direction = caster.transform.forward;
+
+            return direction.normalized;
+        }
+
+        private bool IsObstructed(
+            Vector3 origin,
+            Vector3 targetPosition) {
+            return Physics.Linecast(
+                origin,
+                targetPosition,
+                obstacleLayers,
+                QueryTriggerInteraction.Ignore);
         }
     }
 }

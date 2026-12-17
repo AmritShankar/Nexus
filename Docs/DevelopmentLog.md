@@ -761,3 +761,86 @@ Modifier support remains optional for characters.
 Introduce projectiles, movable environmental objects,
 and broader force interactions.
 
+
+## 2026-12-17 — Projectiles and Environmental Force Interactions
+
+### Milestone
+
+Milestone 03 — Power Laboratory
+
+### Completed
+
+- 3.5A — Physical Objects and Projectiles.
+- 3.5B — Expanded Force Interactions.
+
+### Physical Environment
+
+Introduced PhysicsObject and Projectile layers with
+appropriate physics collision configuration.
+
+Added experimental movable crates and a ball with
+different masses and physical characteristics.
+
+Extended Force Pulse and Force Pull to affect dynamic
+Rigidbody objects using mass-dependent impulses.
+
+Character forces continue to use CharacterMotor,
+preserving existing movement and modifier behavior.
+
+### Projectile System
+
+Introduced ForceProjectile and LaunchProjectile.
+
+Created a reusable ForceBolt prefab and ability asset.
+
+Initial Force Bolt configuration:
+
+| Property | Value |
+| --- | --- |
+| Speed | 10 m/s |
+| Lifetime | 4 seconds |
+| Impact Knockback | 8 m/s |
+| Energy Cost | 20 |
+| Cooldown | 1.5 seconds |
+| Mass | 0.25 kg |
+
+Projectiles support physical collisions, owner collision
+filtering, spawn clearance checks, lifetime cleanup,
+character knockback and external force redirection.
+
+Projectile impacts currently do not inflict direct damage.
+
+### Shared Targeting
+
+Extended PowerTargeting to support character and
+Rigidbody targets through a shared directional search.
+
+Force Pull selects the closest eligible target within
+its range and targeting cone.
+
+Preserved character-only targeting for existing
+modifier abilities.
+
+### Design Decisions
+
+- Physical objects retain mass-dependent responses.
+- Projectile velocity is initialized once, allowing
+  subsequent external forces to modify its trajectory.
+- Force Pulse remains an area-based ability.
+- Force Pull remains a single-target ability.
+- Static geometry obstructs force interactions.
+- Experimental powers continue using two existing slots.
+- No changes to shared character prefabs.
+
+### Current Limitations
+
+- Projectile and environmental damage are not implemented.
+- Projectile reflection does not transfer ownership.
+- Directional targeting does not prioritize locked targets.
+- Force interactions remain horizontal.
+
+### Next
+
+Develop emergent interactions between powers,
+projectiles, characters and environmental objects.
+
