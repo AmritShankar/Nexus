@@ -923,3 +923,22 @@ Combine exploration, combat, powers, progression
 and environmental discovery into a cohesive
 playable experience.
 
+
+## 2026-12-18 — World Interaction and Encounters
+
+### Completed Systems
+
+- Frontier world blockout.
+- Mass-based environmental puzzles.
+- Reusable discovery points and sliding doors.
+- Encounter activation and completion.
+- Independent enemy groups and reward locations.
+
+### Design Decisions
+
+- World interactions reuse existing combat and power systems.
+- Encounters support activation through multiple sources.
+- Exploration remains independent of optional combat encounters.
+- Physical mechanisms can gain further interactions
+  through future power and destruction systems.
+
