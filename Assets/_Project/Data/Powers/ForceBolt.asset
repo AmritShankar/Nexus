@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bced8c28f81216f4eb31bc58cbdd13b1, type: 3}
   m_Name: ForceBolt
   m_EditorClassIdentifier: Assembly-CSharp::Nexus.Powers.LaunchProjectile
+  displayName: Force Bolt
   cooldown: 1.5
   energyCost: 20
   allowAirborne: 1
@@ -20,9 +21,10 @@ MonoBehaviour:
   castEffectSize: 1.5
   castSound: {fileID: 8300000, guid: 643d9b7d088f8264098751d4d8e61148, type: 3}
   projectilePrefab: {fileID: 2999234985608730920, guid: ab29a671be32adb45aadde9439bf4423, type: 3}
-  projectileSpeed: 2
+  projectileSpeed: 10
   lifetime: 4
   impactKnockback: 8
+  impactDamage: 16
   originHeight: 0.9
   spawnOffset: 0.65
   clearanceRadius: 0.15

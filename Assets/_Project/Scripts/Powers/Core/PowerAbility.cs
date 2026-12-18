@@ -10,6 +10,11 @@ namespace Nexus.Powers {
     }
 
     public abstract class PowerAbility : ScriptableObject {
+
+        [Header("Identity")]
+        [SerializeField]
+        private string displayName;
+
         [Header("Activation")]
         [SerializeField, Min(0f)]
         private float cooldown = 2f;
@@ -41,6 +46,10 @@ namespace Nexus.Powers {
         public Color CastColor => castColor;
         public float CastEffectSize => castEffectSize;
         public AudioClip CastSound => castSound;
+        public string DisplayName =>
+            string.IsNullOrWhiteSpace(displayName)
+                ? name
+                : displayName;
 
         public abstract bool TryExecute(GameObject caster);
     }

@@ -32,6 +32,11 @@ The long-term vision is to create a world that encourages curiosity, experimenta
 
 Current development focuses on establishing reusable gameplay systems before expanding into larger environments, extraordinary abilities, worldbuilding and adventure content.
 
+- Current Version: v0.0.4
+- Current Stage: Gameplay Prototype
+- Completed Milestone: 03 — Power Laboratory
+- Next Milestone: 04 — Vertical Slice
+- Development Status: Active
 ---
 
 ## Vision
@@ -252,6 +257,21 @@ Input is implemented using Unity Input System.
 Mobile controls reuse existing gameplay actions through virtual gamepad bindings.
 
 Physical gamepad bindings are configured but may require additional device-specific validation.
+
+---
+
+### Power Systems
+
+- Modular, data-driven ability architecture
+- Configurable ability slots, energy costs and cooldowns
+- Directional and targeted abilities
+- Temporary character modifiers
+- Physical projectiles and environmental interactions
+- Projectile redirection and ownership transfer
+- Momentum-based environmental damage
+- Enemy power usage and counterplay
+- Power-specific visual and audio feedback
+- Responsive power HUD and mobile controls
 
 ---
 

@@ -20,25 +20,25 @@
 * \[x] Mobile controls
 * \[x] Traversal testing environment
 * \[x] Development respawn support
-* \[ ] Performance monitoring
-* \[ ] Android performance profiling
-* \[ ] Final milestone validation
+* \[x] Performance monitoring
+* \[x] Android performance profiling
+* \[x] Final milestone validation
 
 ## Milestone 02 — Combat Laboratory
 
-* \[ ] Basic attacks
-* \[ ] Health and damage
-* \[ ] Dodging and defense
-* \[ ] Targeting
-* \[ ] Enemy AI
-* \[ ] Combat feedback
+* \[x] Basic attacks
+* \[x] Health and damage
+* \[x] Dodging and defense
+* \[x] Targeting
+* \[x] Enemy AI
+* \[x] Combat feedback
 
 ## Milestone 03 — Power Laboratory
 
-* \[ ] Ability architecture
-* \[ ] Initial abilities
-* \[ ] Ability interactions
-* \[ ] Visual and audio feedback
+* \[x] Ability architecture
+* \[x] Initial abilities
+* \[x] Ability interactions
+* \[x] Visual and audio feedback
 
 ## Milestone 04 — Vertical Slice
 

@@ -18,6 +18,7 @@ namespace Nexus.Powers {
 
         private float referenceSpeed;
         private float knockbackSpeed;
+        private int baseDamage;
 
         private bool hasImpacted;
         public GameObject Owner => owner;
@@ -33,9 +34,12 @@ namespace Nexus.Powers {
             Vector3 direction,
             float speed,
             float lifetime,
-            float impactKnockback) {
+            float impactKnockback,
+            int damage) {
             referenceSpeed = Mathf.Max(0.1f, speed);
+
             knockbackSpeed = impactKnockback;
+            baseDamage = damage;
 
             TransferOwnership(caster);
 
@@ -106,7 +110,8 @@ namespace Nexus.Powers {
 
         private void ApplyCharacterImpact(
             CharacterMotor target,
-            Collision collision) {
+            Collision collision) 
+        {
             Health health = target.GetComponent<Health>();
 
             if (health != null && !health.IsAlive)
@@ -132,9 +137,26 @@ namespace Nexus.Powers {
                 0f,
                 2f);
 
-            target.AddKnockback(
-                direction,
-                knockbackSpeed * impactMultiplier);
+            float knockback = knockbackSpeed * impactMultiplier;
+
+            int damage = Mathf.RoundToInt(
+                baseDamage * impactMultiplier);
+
+            if (health == null) {
+                target.AddKnockback(direction, knockback);
+                return;
+            }
+
+            if (damage <= 0)
+                return;
+
+            DamageInfo damageInfo = new DamageInfo(
+                damage,
+                gameObject,
+                knockback,
+                0.035f);
+
+            health.TryTakeDamage(damageInfo);
         }
     }
 }

@@ -4,6 +4,74 @@ All notable project changes will be documented here.
 
 ## \[Unreleased]
 
+\## \[0.0.4] - 2026-12-18
+
+
+
+\### Added
+
+
+
+\- Modular ScriptableObject-based power architecture.
+
+\- Power casting, energy management and ability cooldowns.
+
+\- Directional and targeted force abilities.
+
+\- Temporary movement and knockback modifiers.
+
+\- Physical projectiles with ownership transfer.
+
+\- Environmental physics interactions and momentum-based damage.
+
+\- Enemy power usage, evasion and defensive counterplay.
+
+\- Power-specific visual effects, trails and original sound effects.
+
+\- Power HUD with energy, cooldown and readiness indicators.
+
+\- Dedicated Power Laboratory development scene.
+
+
+
+\### Changed
+
+
+
+\- Integrated projectile and environmental damage with
+
+&#x20; the existing combat damage pipeline.
+
+\- Extended character movement and knockback systems
+
+&#x20; to support temporary modifiers.
+
+\- Expanded enemy combat behavior to accommodate powers.
+
+\- Organized power scripts by responsibility.
+
+\- Updated desktop and mobile gameplay controls.
+
+
+
+\### Known Limitations
+
+
+
+\- Power abilities and balancing remain experimental.
+
+\- Physical damage attribution requires further development.
+
+\- Character models and environments remain temporary.
+
+\- Persistent modifier effects require further visual refinement.
+
+\- The Power Laboratory remains a development environment.
+
+
+
+## \[0.0.3] - 2026-12-16
+
 ### Added
 
 * Power Laboratory development scene.

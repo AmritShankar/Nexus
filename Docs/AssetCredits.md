@@ -38,3 +38,12 @@ Usage:
 
 Imported as FBX assets and configured for
 Unity Humanoid animation retargeting.
+
+### Power Audio
+
+- ForceBolt.wav
+- ForcePulse.wav
+- ForcePull.wav
+- Haste.wav
+- Slow.wav
+- Anchor.wav

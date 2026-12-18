@@ -37,6 +37,10 @@ namespace Nexus.Powers {
         public bool CanCastSecondary =>
             CanCast(secondaryAbility, nextSecondaryCastTime);
 
+        public PowerAbility PrimaryAbility => primaryAbility;
+
+        public PowerAbility SecondaryAbility => secondaryAbility;
+
         public bool CanUsePowers =>
             isActiveAndEnabled &&
             health.IsAlive &&

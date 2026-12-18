@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 607482589fdf3ae4496078386ed3250c, type: 3}
   m_Name: Haste
   m_EditorClassIdentifier: Assembly-CSharp::Nexus.Powers.ApplyModifier
+  displayName: Haste
   cooldown: 8
   energyCost: 20
   allowAirborne: 1

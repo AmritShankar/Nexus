@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bced8c28f81216f4eb31bc58cbdd13b1, type: 3}
+  m_Name: EnemyBolt
+  m_EditorClassIdentifier: Assembly-CSharp::Nexus.Powers.LaunchProjectile
+  displayName: Force Bolt
+  cooldown: 3
+  energyCost: 30
+  allowAirborne: 1
+  castPattern: 3
+  castColor: {r: 0.33333334, g: 0.8627451, b: 0.92156863, a: 1}
+  castEffectSize: 1.5
+  castSound: {fileID: 8300000, guid: 643d9b7d088f8264098751d4d8e61148, type: 3}
+  projectilePrefab: {fileID: 2999234985608730920, guid: ab29a671be32adb45aadde9439bf4423, type: 3}
+  projectileSpeed: 10
+  lifetime: 4
+  impactKnockback: 8
+  impactDamage: 12
+  originHeight: 0.9
+  spawnOffset: 0.65
+  clearanceRadius: 0.15
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 129

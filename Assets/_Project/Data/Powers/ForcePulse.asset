@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 147c410a2776c1e40adc73a7af1abdf7, type: 3}
   m_Name: ForcePulse
   m_EditorClassIdentifier: Assembly-CSharp::Nexus.Powers.ForcePulse
+  displayName: Force Pulse
   cooldown: 2
   energyCost: 25
   allowAirborne: 1

@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0ba3d74dac16db4f824b732d42c0a84, type: 3}
   m_Name: ForcePull
   m_EditorClassIdentifier: Assembly-CSharp::Nexus.Powers.ForcePull
+  displayName: Force Pull
   cooldown: 3
   energyCost: 35
   allowAirborne: 1

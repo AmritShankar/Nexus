@@ -16,6 +16,13 @@ namespace Nexus.World {
         [SerializeField, Min(0f)]
         private float maximumKnockback = 8f;
 
+        [Header("Damage")]
+        [SerializeField, Min(0f)]
+        private float damagePerMomentum = 4f;
+
+        [SerializeField, Min(1)]
+        private int maximumDamage = 25;
+
         private Rigidbody body;
         private Vector3 incomingVelocity;
 
@@ -68,7 +75,25 @@ namespace Nexus.World {
                 momentum * knockbackMultiplier,
                 maximumKnockback);
 
-            target.AddKnockback(direction, knockback);
+            if (health == null) {
+                target.AddKnockback(direction, knockback);
+                return;
+            }
+
+            int damage = Mathf.Min(
+                Mathf.RoundToInt(momentum * damagePerMomentum),
+                maximumDamage);
+
+            if (damage <= 0)
+                return;
+
+            DamageInfo damageInfo = new DamageInfo(
+                damage,
+                gameObject,
+                knockback,
+                0.025f);
+
+            health.TryTakeDamage(damageInfo);
         }
     }
 }

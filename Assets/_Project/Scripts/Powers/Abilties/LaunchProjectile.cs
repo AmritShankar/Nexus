@@ -18,6 +18,9 @@ namespace Nexus.Powers {
         [SerializeField, Min(0f)]
         private float impactKnockback = 8f;
 
+        [SerializeField, Min(1)]
+        private int impactDamage = 16;
+
         [Header("Spawn")]
         [SerializeField, Min(0f)]
         private float originHeight = 0.9f;
@@ -52,11 +55,12 @@ namespace Nexus.Powers {
                 Quaternion.LookRotation(direction));
 
             projectile.Initialize(
-                caster,
-                direction,
-                projectileSpeed,
-                lifetime,
-                impactKnockback);
+                    caster,
+                    direction,
+                    projectileSpeed,
+                    lifetime,
+                    impactKnockback,
+                    impactDamage);
 
             return true;
         }
