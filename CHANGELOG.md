@@ -4,6 +4,34 @@ All notable project changes will be documented here.
 
 ## \[Unreleased]
 
+
+
+\### Added
+
+
+
+\- First explorable world prototype, World\_Frontier.
+
+\- Physical mass-based environmental mechanisms.
+
+\- Reusable sliding door and discovery components.
+
+\- Event-driven encounter management.
+
+\- Independent combat encounters with completion events.
+
+\- Character experience, leveling and stat progression.
+
+\- Discovery and encounter-based experience rewards.
+
+\- Upgrade Points and learned ability collection.
+
+\- Runtime power learning and loadout customization.
+
+\- Power Station interaction and customization menu.
+
+
+
 \## \[0.0.4] - 2026-12-18
 
 
@@ -31,6 +59,8 @@ All notable project changes will be documented here.
 \- Power HUD with energy, cooldown and readiness indicators.
 
 \- Dedicated Power Laboratory development scene.
+
+
 
 
 

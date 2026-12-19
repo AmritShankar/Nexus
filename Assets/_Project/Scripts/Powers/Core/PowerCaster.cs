@@ -49,6 +49,10 @@ namespace Nexus.Powers {
             (defense == null || !defense.IsBlocking) &&
             Time.timeScale > 0f;
 
+        public bool CanChangeLoadout =>
+            PrimaryCooldownRemaining <= 0f &&
+            SecondaryCooldownRemaining <= 0f;
+
         private void Awake() {
             motor = GetComponent<CharacterMotor>();
             health = GetComponent<Health>();
@@ -104,6 +108,27 @@ namespace Nexus.Powers {
             CastSucceeded?.Invoke(ability);
 
             return true; 
+        }
+
+        public bool TryEquip(
+            PowerAbility ability,
+            bool primarySlot) {
+            if (ability == null || !CanChangeLoadout)
+                return false;
+
+            if (primarySlot) {
+                if (secondaryAbility == ability)
+                    secondaryAbility = primaryAbility;
+
+                primaryAbility = ability;
+            } else {
+                if (primaryAbility == ability)
+                    primaryAbility = secondaryAbility;
+
+                secondaryAbility = ability;
+            }
+
+            return true;
         }
     }
 }

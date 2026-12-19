@@ -25,6 +25,9 @@ namespace Nexus.Powers {
         [SerializeField]
         private bool allowAirborne = true;
 
+        [SerializeField, TextArea(2, 3)]
+        private string description;
+
         [Header("Feedback")]
         [SerializeField]
         private PowerCastPattern castPattern;
@@ -50,6 +53,7 @@ namespace Nexus.Powers {
             string.IsNullOrWhiteSpace(displayName)
                 ? name
                 : displayName;
+        public string Description => description;
 
         public abstract bool TryExecute(GameObject caster);
     }

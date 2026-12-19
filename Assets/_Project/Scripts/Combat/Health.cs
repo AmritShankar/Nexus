@@ -62,12 +62,24 @@ namespace Nexus.Combat {
             return true;
         }
 
-
         public void RestoreFullHealth() {
             if (CurrentHealth == maxHealth)
                 return;
 
             CurrentHealth = maxHealth;
+
+            Changed?.Invoke(CurrentHealth, maxHealth);
+        }
+
+        public void IncreaseMaxHealth(int amount) {
+            if (amount <= 0 || !IsAlive)
+                return;
+
+            maxHealth += amount;
+
+            CurrentHealth = Mathf.Min(
+                CurrentHealth + amount,
+                maxHealth);
 
             Changed?.Invoke(CurrentHealth, maxHealth);
         }

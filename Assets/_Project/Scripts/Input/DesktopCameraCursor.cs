@@ -2,12 +2,14 @@
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
 
 namespace Nexus.Input {
     [RequireComponent(typeof(CinemachineInputAxisController))]
     public sealed class DesktopCameraCursor : MonoBehaviour {
         private CinemachineInputAxisController cameraInput;
         private bool isCursorLocked;
+        private bool menuOpen;
 
         private void Awake() {
             cameraInput =
@@ -20,6 +22,9 @@ namespace Nexus.Input {
         }
 
         private void Update() {
+            if (menuOpen)
+                return;
+
             if (Application.isMobilePlatform)
                 return;
 
@@ -38,7 +43,11 @@ namespace Nexus.Input {
 
             if (Application.isFocused &&
                 Mouse.current != null &&
-                Mouse.current.leftButton.wasPressedThisFrame) {
+                Mouse.current.leftButton.wasPressedThisFrame) 
+            {
+                if (EventSystem.current != null &&
+                    EventSystem.current.IsPointerOverGameObject())
+                                    return;
                 SetCursorLocked(true);
             }
         }
@@ -62,6 +71,13 @@ namespace Nexus.Input {
 
             Cursor.visible = !shouldLock;
             cameraInput.enabled = shouldLock;
+        }
+
+        public void SetMenuOpen(bool open) {
+            menuOpen = open;
+
+            if (open && !Application.isMobilePlatform)
+                SetCursorLocked(false);
         }
     }
 }

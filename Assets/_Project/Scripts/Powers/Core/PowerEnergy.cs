@@ -64,6 +64,15 @@ namespace Nexus.Powers {
                 MaxEnergy, CurrentEnergy + amount);
         }
 
+        public void IncreaseMaxEnergy(int amount) {
+            if (amount <= 0)
+                return;
+
+            maxEnergy += amount;
+
+            Restore(amount);
+        }
+
         [ContextMenu("Restore Full Energy")]
         private void RestoreFullEnergy() {
             CurrentEnergy = MaxEnergy;

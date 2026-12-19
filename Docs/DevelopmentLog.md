@@ -942,3 +942,22 @@ playable experience.
 - Physical mechanisms can gain further interactions
   through future power and destruction systems.
 
+
+## 2026-12-18 — Progression and Power Customization
+
+### Completed Systems
+
+- Character experience and level progression.
+- Health and energy capacity growth.
+- Discovery and encounter rewards.
+- Learned ability collection and Upgrade Points.
+- Runtime power loadout customization.
+- Power Station and associated interface.
+
+### Design Decisions
+
+- Exploration and combat both contribute to progression.
+- Learned abilities remain available for future equipment.
+- Ability swapping respects existing cooldowns.
+- Current acquisition rules are experimental and expandable.
+
